@@ -11,6 +11,12 @@ from core.numerology import (
     get_quick_summary
 )
 
+from core.lo_shu import (
+    analyze_lo_shu_grid,
+    generate_lo_shu_report,
+    get_lo_shu_summary
+)
+
 from core.remedies import (
     get_remedies,
     generate_remedy_report,
@@ -901,6 +907,34 @@ def generate_complete_client_analysis(
         "remedies": remedies,
         "name_numerology": name_analysis
     }
+
+def get_lo_shu_analysis(day, month, year, name=None):
+
+    analysis = analyze_lo_shu_grid(
+        day,
+        month,
+        year
+    )
+
+    report = generate_lo_shu_report(
+        day,
+        month,
+        year,
+        name=name
+    )
+
+    summary = get_lo_shu_summary(
+        day,
+        month,
+        year
+    )
+
+    return {
+        "analysis": analysis,
+        "report": report,
+        "summary": summary
+    }
+
 
 # ============================================================
 # END OF ASTROVEDA ADVANCED ANALYSIS ENGINE
