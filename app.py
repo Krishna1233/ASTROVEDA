@@ -258,6 +258,190 @@ div.stButton > button:hover {
 </style>
 """, unsafe_allow_html=True)
 
+# NAME NUMEROLOGY
+
+elif menu == "🔤 Name Numerology":
+
+    st.title("🔤 Name Numerology")
+    st.write("नाम के आधार पर Pythagorean और Chaldean विश्लेषण")
+
+    with st.form("name_numerology_form"):
+
+        client_name = st.text_input(
+            "पूरा नाम English में लिखें",
+            key="name_numerology_input"
+        )
+
+        submit = st.form_submit_button(
+            "Name Analysis करें"
+        )
+
+    if submit:
+
+        if not client_name.strip():
+            st.warning("कृपया Client का नाम लिखें।")
+
+        else:
+
+            result = get_name_numerology_analysis(
+                client_name.strip()
+            )
+
+            st.success("Name Numerology Analysis तैयार है!")
+
+            st.subheader("Pythagorean Analysis")
+            st.write(result["pythagorean"])
+
+            st.subheader("Chaldean Analysis")
+            st.write(result["chaldean"])
+
+            st.subheader("विस्तृत विश्लेषण")
+            st.write(result["analysis"])
+
+            st.subheader("Client Report")
+            st.write(result["report"])
+
+# COMPATIBILITY ANALYSIS
+
+elif menu == " Compatibility":
+
+    st.title(" Compatibility Analysis")
+    st.write("दो व्यक्तियों के बीच अंक ज्योतिषीय अनुकूलता")
+
+    with st.form("compatibility_form"):
+
+        person1_name = st.text_input(
+            "पहले व्यक्ति का नाम",
+            key="person1_name"
+        )
+
+        person2_name = st.text_input(
+            "दूसरे व्यक्ति का नाम",
+            key="person2_name"
+        )
+
+        col1, col2 = st.columns(2)
+
+        with col1:
+            number1 = st.number_input(
+                "पहले व्यक्ति का मूलांक",
+                min_value=1,
+                max_value=9,
+                value=3
+            )
+
+        with col2:
+            number2 = st.number_input(
+                "दूसरे व्यक्ति का मूलांक",
+                min_value=1,
+                max_value=9,
+                value=6
+            )
+
+        relationship = st.selectbox(
+            "रिश्ते का प्रकार",
+            [
+                "love",
+                "marriage",
+                "friendship",
+                "business",
+                "partnership"
+            ]
+        )
+
+        submit = st.form_submit_button(
+            "Compatibility Analysis करें"
+        )
+
+    if submit:
+
+        result = get_compatibility_analysis(
+            int(number1),
+            int(number2),
+            relationship=relationship
+        )
+
+        st.success("Compatibility Analysis तैयार है!")
+
+        st.subheader("Compatibility Score")
+        st.write(result["score"])
+
+        st.subheader("Personality Analysis")
+        st.write(result["personalities"])
+
+        st.subheader("Relationship Analysis")
+        st.write(result["relationship_analysis"])
+
+        st.subheader("Detailed Report")
+        st.write(result["report"])
+
+# COMPLETE CLIENT REPORT
+
+elif menu == "📜 Complete Client Report":
+
+    st.title("📜 Complete Client Report")
+    st.write("ASTROVEDA — Comprehensive Numerology Report")
+
+    with st.form("complete_report_form"):
+
+        client_name = st.text_input(
+            "Client का पूरा नाम",
+            key="complete_client_name"
+        )
+
+        col1, col2, col3 = st.columns(3)
+
+        with col1:
+            day = st.number_input(
+                "जन्म दिन",
+                min_value=1,
+                max_value=31,
+                value=15,
+                key="complete_day"
+            )
+
+        with col2:
+            month = st.number_input(
+                "जन्म महीना",
+                min_value=1,
+                max_value=12,
+                value=8,
+                key="complete_month"
+            )
+
+        with col3:
+            year = st.number_input(
+                "जन्म वर्ष",
+                min_value=1900,
+                max_value=2100,
+                value=1990,
+                key="complete_year"
+            )
+
+        submit = st.form_submit_button(
+            "Complete Report तैयार करें"
+        )
+
+    if submit:
+
+        if not client_name.strip():
+            st.warning("कृपया Client का नाम लिखें।")
+
+        else:
+            result = generate_complete_client_analysis(
+                int(day),
+                int(month),
+                int(year),
+                client_name.strip()
+            )
+
+            st.success("Complete Client Report तैयार है!")
+
+            st.subheader("🔱 ASTROVEDA Client Report")
+            st.write(result)
+
+
+
 st.markdown(
     "<h1 style='text-align:center;'>✦ ASTROVEDA ✦</h1>",
     unsafe_allow_html=True
