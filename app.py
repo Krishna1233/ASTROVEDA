@@ -178,6 +178,53 @@ elif menu == "🔲 Lo Shu Grid":
         st.subheader("संक्षिप्त जानकारी")
         st.write(result["summary"])
 
+# REMEDIES ANALYSIS
+
+elif menu == "💎 Remedies":
+
+    st.title("💎 Personalized Remedies")
+    st.write("मूलांक और भाग्यांक के आधार पर पारंपरिक उपाय")
+
+    with st.form("remedies_form"):
+
+        col1, col2 = st.columns(2)
+
+        with col1:
+            mulank = st.number_input(
+                "मूलांक",
+                min_value=1,
+                max_value=9,
+                value=6
+            )
+
+        with col2:
+            bhagyank = st.number_input(
+                "भाग्यांक",
+                min_value=1,
+                max_value=33,
+                value=3
+            )
+
+        submit = st.form_submit_button("उपाय तैयार करें")
+
+    if submit:
+
+        result = get_remedies_analysis(
+            int(mulank),
+            int(bhagyank)
+        )
+
+        st.success("Remedies Report तैयार है!")
+
+        st.subheader("मूलांक के उपाय")
+        st.write(result["mulank_remedies"])
+
+        st.subheader("भाग्यांक के उपाय")
+        st.write(result["bhagyank_remedies"])
+
+        st.subheader("संयुक्त उपाय")
+        st.write(result["combined_remedies"])
+
 st.markdown("""
 <style>
 .stApp {
