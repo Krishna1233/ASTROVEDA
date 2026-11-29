@@ -5,7 +5,11 @@
 # ============================================================
 
 from datetime import datetime
-
+from core.numerology import (
+    calculate_numerology,
+    generate_client_report,
+    get_quick_summary
+)
 
 # ============================================================
 # 1. MULANK MEANINGS
@@ -689,6 +693,37 @@ def validate_analysis_numbers(mulank, bhagyank):
     except (ValueError, TypeError):
         return False, "कृपया सही संख्याएँ दर्ज करें।"
 
+
+def get_numerology_analysis(day, month, year, name=None):
+    """
+    ASTROVEDA Complete Numerology Analysis
+    """
+
+    analysis = calculate_numerology(
+        day,
+        month,
+        year,
+        name=name
+    )
+
+    report = generate_client_report(
+        day,
+        month,
+        year,
+        name=name
+    )
+
+    summary = get_quick_summary(
+        day,
+        month,
+        year
+    )
+
+    return {
+        "analysis": analysis,
+        "report": report,
+        "summary": summary
+    }
 
 # ============================================================
 # END OF ASTROVEDA ADVANCED ANALYSIS ENGINE
