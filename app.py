@@ -574,13 +574,6 @@ st.markdown("### Begin Your Journey")
 if st.button("✨ Explore ASTROVEDA"):
     st.success("Welcome! Your Astro-Numerology journey begins here.")
 
-st.markdown("""
-<style>
-.stApp {
-    background: linear-gradient(135deg, #080E20, #14213D);
-    color: #F5EAD1;
-}
-
 h1, h2, h3 {
     color: #D9B76E !important;
 }
