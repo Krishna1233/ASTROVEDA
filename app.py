@@ -528,7 +528,7 @@ elif menu == "📜 Complete Client Report":
 
             st.success("Complete Client Report तैयार है!")
                               
-            st.markdown.( "##✨
+            st.markdown("✨
 ASTROVEDA")
             st.markdown("### व्यक्तिगत अंक ज्योतिष रिपोर्ट")
 
