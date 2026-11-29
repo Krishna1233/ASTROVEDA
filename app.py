@@ -65,9 +65,9 @@ if menu == "🏠 Home":
 
 # NUMEROLOGY ANALYSIS
 
-elif menu == "🔢 Numerology Analysis":
+elif menu =="Numerology Analysis":
 
-    st.title("🔢 Numerology Analysis")
+    st.title("Numerology Analysis")
     st.write("जन्मतिथि के आधार पर मूलांक और भाग्यांक विश्लेषण")
 
     with st.form("numerology_form"):
