@@ -292,7 +292,6 @@ def analyze_master_compatibility(number1, number2):
 # ============================================================
 # 12. COMPLETE COMPATIBILITY REPORT
 # ============================================================
-
 def generate_compatibility_report(
     person1_name,
     person2_name,
@@ -307,7 +306,21 @@ def generate_compatibility_report(
         relationship
     )
 
-    report = []
+    report = f"""
+    COMPATIBILITY REPORT
+
+    Person 1: {person1_name}
+    Number 1: {number1}
+
+    Person 2: {person2_name}
+    Number 2: {number2}
+
+    Relationship: {relationship}
+
+    {result}
+    """
+
+    return report
 
     report.append("ASTROVEDA")
     report.append("व्यक्तिगत अंक ज्योतिष अनुकूलता रिपोर्ट")
