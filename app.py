@@ -20,6 +20,27 @@ st.set_page_config(
 st.markdown("""
 <style>
 
+/* ASTROVEDA Analysis Sections */
+.stExpander,
+[data-testid="stExpander"],
+[data-testid="stVerticalBlockBorderWrapper"] {
+    background: linear-gradient(135deg, #14213D, #1B2D4A) !important;
+    border: 1px solid #C9A96E !important;
+    border-radius: 12px !important;
+}
+
+.stExpander p,
+.stExpander div,
+[data-testid="stExpander"] p,
+[data-testid="stExpander"] div {
+    color: #F5EAD1 !important;
+}
+
+.stExpander summary,
+[data-testid="stExpander"] summary {
+    color: #E5C681 !important;
+}
+
 /* Main background */
 .stApp {
     background: #101A32;
