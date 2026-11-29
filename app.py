@@ -238,8 +238,8 @@ elif menu == "🔢 Numerology Analysis":
 
         st.markdo
 wn("##✨ASTROVEDA")
-        st.markdown("### व्यक्तिगत 
-अंक ज्योतिष विश्लेषण")
+        st.markdow
+n("### व्यक्तिगत अंक ज्योतिष विश्लेषण")
 
         if isinstance(result, dict):
             st.json(result)
