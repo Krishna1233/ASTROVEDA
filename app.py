@@ -226,7 +226,7 @@ elif menu == "🔢 Numerology Analysis":
             "विश्लेषण करें"
         )
 
-         if submit:
+        if submit:
 
         result = get_numerology_analysis(
             int(day),
