@@ -17,6 +17,68 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
+st.markdown("""
+<style>
+
+/* Main background */
+.stApp {
+    background: #101A32;
+}
+
+/* Headings */
+h1, h2, h3, h4 {
+    color: #E5C681 !important;
+    font-family: 'Noto Sans Devanagari', sans-serif !important;
+}
+
+/* Normal text */
+.stMarkdown p,
+.stMarkdown li,
+.stMarkdown span {
+    color: #FFFFFF;
+}
+
+/* Input labels */
+.stTextInput label,
+.stNumberInput label,
+.stSelectbox label,
+.stDateInput label {
+    color: #F5E9D0 !important;
+    font-weight: 600 !important;
+}
+
+/* Input boxes */
+.stTextInput input,
+.stNumberInput input,
+.stDateInput input {
+    color: #17243A !important;
+    background: #FFFFFF !important;
+}
+
+/* Buttons */
+.stButton button {
+    background: #D8B56D !important;
+    color: #101A32 !important;
+    border: none !important;
+    font-weight: 700 !important;
+    border-radius: 10px !important;
+}
+
+/* Success messages */
+.stAlert p {
+    color: #17243A !important;
+}
+
+/* JSON/code display */
+.stJson,
+.stCode,
+pre {
+    color: #FFFFFF !important;
+}
+
+</style>
+""", unsafe_allow_html=True)
+
 # ASTROVEDA NAVIGATION
 
 st.sidebar.title("🔱 ASTROVEDA")
