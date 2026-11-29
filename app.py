@@ -116,6 +116,67 @@ elif menu == "🔢 Numerology Analysis":
 
         st.write(result)
 
+# LO SHU GRID ANALYSIS
+
+elif menu == "🔲 Lo Shu Grid":
+
+    st.title("🔲 Lo Shu Grid Analysis")
+    st.write("जन्मतिथि के आधार पर Lo Shu Grid विश्लेषण")
+
+    with st.form("loshu_form"):
+
+        name = st.text_input("Client Name", key="loshu_name")
+
+        col1, col2, col3 = st.columns(3)
+
+        with col1:
+            day = st.number_input(
+                "जन्म दिन",
+                min_value=1,
+                max_value=31,
+                value=15,
+                key="loshu_day"
+            )
+
+        with col2:
+            month = st.number_input(
+                "जन्म महीना",
+                min_value=1,
+                max_value=12,
+                value=8,
+                key="loshu_month"
+            )
+
+        with col3:
+            year = st.number_input(
+                "जन्म वर्ष",
+                min_value=1900,
+                max_value=2100,
+                value=1990,
+                key="loshu_year"
+            )
+
+        submit = st.form_submit_button("Lo Shu Analysis करें")
+
+    if submit:
+
+        result = get_lo_shu_analysis(
+            int(day),
+            int(month),
+            int(year),
+            name
+        )
+
+        st.success("Lo Shu Analysis तैयार है!")
+
+        st.subheader("विश्लेषण")
+        st.write(result["analysis"])
+
+        st.subheader("विस्तृत रिपोर्ट")
+        st.write(result["report"])
+
+        st.subheader("संक्षिप्त जानकारी")
+        st.write(result["summary"])
 
 st.markdown("""
 <style>
