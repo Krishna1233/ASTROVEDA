@@ -17,6 +17,14 @@ from core.remedies import (
     generate_combined_remedies
 )
 
+from core.compatibility import (
+    get_compatibility_score,
+    compare_personalities,
+    analyze_relationship,
+    generate_compatibility_report,
+    get_compatibility_summary
+)
+
 # ============================================================
 # 1. MULANK MEANINGS
 # ============================================================
@@ -753,6 +761,50 @@ def get_remedies_analysis(mulank, bhagyank):
         "combined_remedies": combined,
         "mulank_report": mulank_report,
         "bhagyank_report": bhagyank_report
+    }
+
+def get_compatibility_analysis(
+    person1_number,
+    person2_number,
+    relationship="love"
+):
+    """
+    ASTROVEDA Compatibility Analysis
+    """
+
+    score = get_compatibility_score(
+        person1_number,
+        person2_number
+    )
+
+    personalities = compare_personalities(
+        person1_number,
+        person2_number
+    )
+
+    relationship_analysis = analyze_relationship(
+        person1_number,
+        person2_number,
+        relationship
+    )
+
+    report = generate_compatibility_report(
+        person1_number,
+        person2_number,
+        relationship
+    )
+
+    summary = get_compatibility_summary(
+        person1_number,
+        person2_number
+    )
+
+    return {
+        "score": score,
+        "personalities": personalities,
+        "relationship_analysis": relationship_analysis,
+        "report": report,
+        "summary": summary
     }
 
 # ============================================================
