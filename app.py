@@ -17,6 +17,24 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
+# ASTROVEDA NAVIGATION
+
+st.sidebar.title("🔱 ASTROVEDA")
+st.sidebar.caption("Numerology & Astrology Guidance")
+
+menu = st.sidebar.radio(
+    "मुख्य मेन्यू चुनें",
+    [
+        "🏠 Home",
+        "🔢 Numerology Analysis",
+        "🔲 Lo Shu Grid",
+        "💎 Remedies",
+        "🟡 Compatibility",
+        "🔤 Name Numerology",
+        "📜 Complete Client Report"
+    ]
+)
+
 st.markdown("""
 <style>
 .stApp {
