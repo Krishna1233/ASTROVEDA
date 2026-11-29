@@ -507,9 +507,15 @@ elif menu == "📜 Complete Client Report":
             )
 
             st.success("Complete Client Report तैयार है!")
+                              
+            st.markdown.( "##✨
+ASTROVEDA")
+            st.markdown("### व्यक्तिगत अंक ज्योतिष रिपोर्ट")
 
-            st.subheader("🔱 ASTROVEDA Client Report")
-            st.write(result)
+            if isinstance(result, dict) and result.get("report"):
+                st.markdown(result["report"])
+            else:
+                st.warning("रिपोर्ट उपलब्ध नहीं है।")
 
 
 
