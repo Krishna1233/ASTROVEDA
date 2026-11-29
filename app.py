@@ -63,6 +63,60 @@ if menu == "🏠 Home":
 
     st.caption("ASTROVEDA | ज्ञान • अंक • मार्गदर्शन")
 
+# NUMEROLOGY ANALYSIS
+
+elif menu == "🔢 Numerology Analysis":
+
+    st.title("🔢 Numerology Analysis")
+    st.write("जन्मतिथि के आधार पर मूलांक और भाग्यांक विश्लेषण")
+
+    with st.form("numerology_form"):
+
+        name = st.text_input("Client Name")
+
+        col1, col2, col3 = st.columns(3)
+
+        with col1:
+            day = st.number_input(
+                "जन्म दिन",
+                min_value=1,
+                max_value=31,
+                value=15
+            )
+
+        with col2:
+            month = st.number_input(
+                "जन्म महीना",
+                min_value=1,
+                max_value=12,
+                value=8
+            )
+
+        with col3:
+            year = st.number_input(
+                "जन्म वर्ष",
+                min_value=1900,
+                max_value=2100,
+                value=1990
+            )
+
+        submit = st.form_submit_button(
+            "विश्लेषण करें"
+        )
+
+    if submit:
+
+        result = get_numerology_analysis(
+            int(day),
+            int(month),
+            int(year)
+        )
+
+        st.success("विश्लेषण सफलतापूर्वक तैयार हुआ!")
+
+        st.write(result)
+
+
 st.markdown("""
 <style>
 .stApp {
