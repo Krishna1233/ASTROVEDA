@@ -260,9 +260,9 @@ div.stButton > button:hover {
 
 # NAME NUMEROLOGY
 
-elif menu == "🔤 Name Numerology":
+elif menu == "Name Numerology":
 
-    st.title("🔤 Name Numerology")
+    st.title(" Name Numerology")
     st.write("नाम के आधार पर Pythagorean और Chaldean विश्लेषण")
 
     with st.form("name_numerology_form"):
