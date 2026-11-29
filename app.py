@@ -243,11 +243,6 @@ elif menu == "🔢 Numerology Analysis":
             st.json(result)
 
 # LO SHU GRID ANALYSIS
-
-elif menu == "🔲 Lo Shu Grid":
-
-# LO SHU GRID ANALYSIS
-
 elif menu == "🔲 Lo Shu Grid":
 
     st.title("🔲 Lo Shu Grid Analysis")
