@@ -55,3 +55,32 @@ def test_lo_shu_missing_numbers():
     missing = result["summary"]["missing_numbers"]
 
     assert missing == [2, 3, 4, 6, 7]
+
+def test_remedies_analysis():
+    result = analysis.get_remedies_analysis(6, 3)
+
+    assert "mulank_remedies" in result
+    assert "bhagyank_remedies" in result
+    assert "combined_remedies" in result
+
+
+def test_name_numerology_analysis():
+    result = analysis.get_name_numerology_analysis("RAHUL")
+
+    assert "pythagorean" in result
+    assert "chaldean" in result
+    assert "analysis" in result
+    assert "report" in result
+
+
+def test_compatibility_analysis():
+    result = analysis.get_compatibility_analysis(
+        3,
+        6,
+        relationship="love"
+    )
+
+    assert "score" in result
+    assert "personalities" in result
+    assert "relationship_analysis" in result
+    assert "report" in result
