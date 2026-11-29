@@ -76,6 +76,45 @@ pre {
     color: #FFFFFF !important;
 }
 
+/* SIDEBAR BACKGROUND */
+[data-testid="stSidebar"] {
+    background: #192844 !important;
+    border-right: 1px solid #D8B56D;
+}
+
+/* SIDEBAR TEXT */
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] span,
+[data-testid="stSidebar"] label {
+    color: #FFFFFF !important;
+}
+
+/* SIDEBAR HEADINGS */
+[data-testid="stSidebar"] h1,
+[data-testid="stSidebar"] h2,
+[data-testid="stSidebar"] h3 {
+    color: #E5C681 !important;
+}
+
+/* SIDEBAR MENU */
+[data-testid="stSidebar"] [role="radiogroup"] label {
+    background: #223653 !important;
+    border: 1px solid #526078;
+    border-radius: 10px;
+    padding: 10px;
+    margin-bottom: 7px;
+}
+
+/* SIDEBAR DIVIDER */
+[data-testid="stSidebar"] hr {
+    border-color: #D8B56D;
+}
+
+/* SIDEBAR BUTTON */
+[data-testid="stSidebar"] .stButton button {
+    background: #D8B56D !important;
+    color: #101A32 !important;
+}
 </style>
 """, unsafe_allow_html=True)
 
