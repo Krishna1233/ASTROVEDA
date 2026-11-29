@@ -807,9 +807,11 @@ def get_compatibility_analysis(
     )
 
     report = generate_compatibility_report(
-        person1_number,
-        person2_number,
-        relationship
+    person1_number,
+    person2_number,
+    relationship,
+    person1_number,
+    person2_number
     )
 
     summary = get_compatibility_summary(
