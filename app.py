@@ -1,6 +1,15 @@
 
 import streamlit as st
 
+from core.analysis import (
+    get_numerology_analysis,
+    get_lo_shu_analysis,
+    get_remedies_analysis,
+    get_compatibility_analysis,
+    get_name_numerology_analysis,
+    generate_complete_client_analysis
+)
+
 st.set_page_config(
     page_title="ASTROVEDA",
     page_icon="✨",
