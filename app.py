@@ -65,7 +65,7 @@ if menu == "🏠 Home":
 
 # NUMEROLOGY ANALYSIS
 
-elif menu ==Numerology Analysis:
+elif menu == "🔢 Numerology Analysis":
 
     st.title("Numerology Analysis")
     st.write("जन्मतिथि के आधार पर मूलांक और भाग्यांक विश्लेषण")
@@ -225,44 +225,10 @@ elif menu == "💎 Remedies":
         st.subheader("संयुक्त उपाय")
         st.write(result["combined_remedies"])
 
-st.markdown("""
-<style>
-.stApp {
-    background: linear-gradient(135deg, #080E20, #14213D);
-    color: #F5EAD1;
-}
-
-h1, h2, h3 {
-    color: #D9B76E !important;
-}
-
-p, label, span {
-    color: #F5EAD1;
-}
-
-div.stButton > button {
-    background: linear-gradient(90deg, #B89142, #E5CC85);
-    color: #10182C;
-    border: none;
-    border-radius: 10px;
-    font-weight: bold;
-    width: 100%;
-    min-height: 45px;
-}
-
-div.stButton > button:hover {
-    background: #F0D995;
-    color: #10182C;
-    border: none;
-}
-</style>
-""", unsafe_allow_html=True)
-
 # NAME NUMEROLOGY
 
-elif menu == "Name Numerology":
-
-    st.title(" Name Numerology")
+elif menu == "🔤 Name Numerology":
+    st.title(" 🔤 Name Numerology")
     st.write("नाम के आधार पर Pythagorean और Chaldean विश्लेषण")
 
     with st.form("name_numerology_form"):
@@ -303,7 +269,7 @@ elif menu == "Name Numerology":
 
 # COMPATIBILITY ANALYSIS
 
-elif menu == " Compatibility":
+elif menu == " 🟡Compatibility":
 
     st.title(" Compatibility Analysis")
     st.write("दो व्यक्तियों के बीच अंक ज्योतिषीय अनुकूलता")
@@ -496,6 +462,39 @@ st.markdown("### Begin Your Journey")
 
 if st.button("✨ Explore ASTROVEDA"):
     st.success("Welcome! Your Astro-Numerology journey begins here.")
+
+st.markdown("""
+<style>
+.stApp {
+    background: linear-gradient(135deg, #080E20, #14213D);
+    color: #F5EAD1;
+}
+
+h1, h2, h3 {
+    color: #D9B76E !important;
+}
+
+p, label, span {
+    color: #F5EAD1;
+}
+
+div.stButton > button {
+    background: linear-gradient(90deg, #B89142, #E5CC85);
+    color: #10182C;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    width: 100%;
+    min-height: 45px;
+}
+
+div.stButton > button:hover {
+    background: #F0D995;
+    color: #10182C;
+    border: none;
+}
+</style>
+""", unsafe_allow_html=True)
 
 st.divider()
 
