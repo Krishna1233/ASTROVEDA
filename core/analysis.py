@@ -25,6 +25,18 @@ from core.compatibility import (
     get_compatibility_summary
 )
 
+from core.name_numerology import (
+    calculate_pythagorean_name,
+    calculate_chaldean_name,
+    generate_name_analysis,
+    generate_name_report,
+    validate_name
+)
+
+from core.numerology import (
+    calculate_mulank,
+    calculate_bhagyank
+)
 # ============================================================
 # 1. MULANK MEANINGS
 # ============================================================
@@ -805,6 +817,89 @@ def get_compatibility_analysis(
         "relationship_analysis": relationship_analysis,
         "report": report,
         "summary": summary
+    }
+
+def get_name_numerology_analysis(name):
+    """
+    ASTROVEDA Name Numerology Analysis
+    """
+
+    if not validate_name(name):
+        raise ValueError(
+            "कृपया नाम अंग्रेजी अक्षरों में दर्ज करें।"
+        )
+
+    pythagorean = calculate_pythagorean_name(name)
+
+    chaldean = calculate_chaldean_name(name)
+
+    analysis = generate_name_analysis(name)
+
+    report = generate_name_report(name)
+
+    return {
+        "name": name,
+        "pythagorean": pythagorean,
+        "chaldean": chaldean,
+        "analysis": analysis,
+        "report": report
+    }
+
+def generate_complete_client_analysis(
+    day,
+    month,
+    year,
+    name
+):
+    """
+    ASTROVEDA Complete Client Analysis Engine
+    """
+
+    # 1. Complete Numerology
+    numerology = get_numerology_analysis(
+        day,
+        month,
+        year,
+        name=name
+    )
+
+    # 2. Calculate Birth Numbers
+    mulank = calculate_mulank(day)
+
+    bhagyank = calculate_bhagyank(
+        day,
+        month,
+        year
+    )
+
+    # 3. Lo Shu Grid
+    lo_shu = get_lo_shu_analysis(
+        day,
+        month,
+        year,
+        name=name
+    )
+
+    # 4. Remedies
+    remedies = get_remedies_analysis(
+        mulank,
+        bhagyank
+    )
+
+    # 5. Name Numerology
+    name_analysis = get_name_numerology_analysis(
+        name
+    )
+
+    return {
+        "client_name": name,
+        "birth_date": f"{day:02d}-{month:02d}-{year:04d}",
+        "mulank": mulank,
+        "bhagyank": bhagyank,
+        "numerology": numerology,
+        "lo_shu": lo_shu,
+        "remedies": remedies,
+        "name_numerology": name_analysis
     }
 
 # ============================================================
