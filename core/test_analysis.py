@@ -84,3 +84,12 @@ def test_compatibility_analysis():
     assert "personalities" in result
     assert "relationship_analysis" in result
     assert "report" in result
+
+def test_complete_client_analysis():
+    result = analysis.generate_complete_client_analysis(
+        15, 8, 1990, "RAHUL"
+    )
+
+    assert result is not None
+    assert isinstance(result, dict)
+    assert len(result) > 0
