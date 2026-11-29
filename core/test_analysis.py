@@ -93,3 +93,21 @@ def test_complete_client_analysis():
     assert result is not None
     assert isinstance(result, dict)
     assert len(result) > 0
+
+def test_complete_report_contains_sections():
+    result = analysis.generate_complete_client_analysis(
+        15, 8, 1990, "RAHUL"
+    )
+
+    assert isinstance(result, dict)
+
+    expected_sections = [
+        "numerology",
+        "lo_shu",
+        "remedies",
+        "compatibility",
+        "name_numerology"
+    ]
+
+    for section in expected_sections:
+        assert section in result, f"Missing section: {section}"
