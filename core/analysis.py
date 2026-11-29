@@ -11,6 +11,12 @@ from core.numerology import (
     get_quick_summary
 )
 
+from core.remedies import (
+    get_remedies,
+    generate_remedy_report,
+    generate_combined_remedies
+)
+
 # ============================================================
 # 1. MULANK MEANINGS
 # ============================================================
@@ -723,6 +729,30 @@ def get_numerology_analysis(day, month, year, name=None):
         "analysis": analysis,
         "report": report,
         "summary": summary
+    }
+
+def get_remedies_analysis(mulank, bhagyank):
+    """
+    ASTROVEDA Combined Remedies Analysis
+    """
+
+    mulank_remedies = get_remedies(mulank)
+    bhagyank_remedies = get_remedies(bhagyank)
+
+    combined = generate_combined_remedies(
+        mulank,
+        bhagyank
+    )
+
+    mulank_report = generate_remedy_report(mulank)
+    bhagyank_report = generate_remedy_report(bhagyank)
+
+    return {
+        "mulank_remedies": mulank_remedies,
+        "bhagyank_remedies": bhagyank_remedies,
+        "combined_remedies": combined,
+        "mulank_report": mulank_report,
+        "bhagyank_report": bhagyank_report
     }
 
 # ============================================================
