@@ -236,8 +236,10 @@ elif menu == "🔢 Numerology Analysis":
 
         st.success("विश्लेषण सफलतापूर्वक तैयार हुआ!")
 
-        st.markdown("##✨ASTROVEDA")
-st.markdown("### व्यक्तिगत अंक ज्योतिष विश्लेषण")
+        st.markdo
+wn("##✨ASTROVEDA")
+        st.markdown("### व्यक्तिगत 
+अंक ज्योतिष विश्लेषण")
 
         if isinstance(result, dict):
             st.json(result)
