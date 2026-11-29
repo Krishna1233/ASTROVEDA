@@ -58,7 +58,7 @@ if menu == "🏠 Home":
 
     with col2:
         st.info("🔤 Name Numerology")
-        st.info("❤️ Compatibility Analysis")
+        st.info("🟡 Compatibility Analysis")
         st.info("📜 Complete Client Report")
 
     st.caption("ASTROVEDA | ज्ञान • अंक • मार्गदर्शन")
