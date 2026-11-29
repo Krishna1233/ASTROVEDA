@@ -1,370 +1,554 @@
 
+# ============================================================
+# ASTROVEDA - NUMEROLOGY REMEDIES ENGINE
+# File: core/remedies.py
+# ============================================================
+
+# ============================================================
+# 1. NUMBER-WISE REMEDIES
+# ============================================================
+
 REMEDIES = {
+
     1: {
-        "focus": "Confidence and leadership",
-        "suggestions": [
-            "Practice daily planning.",
-            "Take responsibility for one meaningful task.",
-            "Spend time in morning sunlight."
+        "planet": "सूर्य",
+        "day": ["रविवार"],
+        "colors": ["लाल", "सुनहरा", "केसरिया"],
+        "metal": ["सोना", "तांबा"],
+        "gemstone": ["माणिक्य (Ruby)"],
+        "direction": ["पूर्व"],
+        "deity": "भगवान सूर्य",
+        "mantra": [
+            "ॐ घृणि सूर्याय नमः",
+            "ॐ आदित्याय नमः"
         ],
-        "affirmation": "I act with confidence and clarity."
+        "daily_remedies": [
+            "प्रातःकाल सूर्य को श्रद्धापूर्वक जल अर्पित करें।",
+            "अपने माता-पिता और वरिष्ठजनों का सम्मान करें।",
+            "प्रतिदिन अपने लक्ष्य निर्धारित करके कार्य आरंभ करें।",
+            "आत्मविश्वास के साथ विनम्रता और धैर्य बनाए रखें।"
+        ],
+        "donation": [
+            "आवश्यकतानुसार गेहूँ का दान करें।",
+            "गुड़ या तांबे की वस्तु का दान परंपरानुसार किया जा सकता है।",
+            "जरूरतमंद विद्यार्थियों की शिक्षा में सहयोग करें।"
+        ],
+        "special_remedy": [
+            "रविवार को सूर्य उपासना करें।",
+            "आदित्य हृदय स्तोत्र का श्रद्धापूर्वक पाठ कर सकते हैं।",
+            "अपने व्यवहार में अहंकार के स्थान पर नेतृत्व और सेवा भावना रखें।"
+        ],
+        "guidance": "सूर्य से संबंधित पारंपरिक उपायों में नियमितता, आत्मअनुशासन, सम्मान और सकारात्मक नेतृत्व को विशेष महत्व दिया जाता है।"
     },
+
     2: {
-        "focus": "Peace and emotional balance",
-        "suggestions": [
-            "Practice mindful breathing.",
-            "Maintain a balanced daily routine.",
-            "Make time for creative activities."
+        "planet": "चंद्रमा",
+        "day": ["सोमवार"],
+        "colors": ["सफेद", "क्रीम", "हल्का नीला"],
+        "metal": ["चाँदी"],
+        "gemstone": ["मोती (Pearl)"],
+        "direction": ["उत्तर-पश्चिम"],
+        "deity": "भगवान शिव",
+        "mantra": [
+            "ॐ सोम सोमाय नमः",
+            "ॐ नमः शिवाय"
         ],
-        "affirmation": "I welcome peace and balance."
+        "daily_remedies": [
+            "मन की शांति के लिए नियमित ध्यान और प्राणायाम करें।",
+            "माता तथा परिवार की महिलाओं का सम्मान करें।",
+            "भावनात्मक निर्णय लेने से पहले शांत मन से विचार करें।",
+            "जल का सम्मान करें और जल संरक्षण में सहयोग दें।"
+        ],
+        "donation": [
+            "सफेद चावल का दान कर सकते हैं।",
+            "दूध या सफेद वस्त्र जरूरतमंदों को दान करें।",
+            "जरूरतमंद महिलाओं और बच्चों की सहायता करें।"
+        ],
+        "special_remedy": [
+            "सोमवार को भगवान शिव की पूजा करें।",
+            "शिवलिंग पर स्वच्छ जल अर्पित करें।",
+            "चंद्र मंत्र का श्रद्धापूर्वक जाप करें।"
+        ],
+        "guidance": "चंद्रमा से संबंधित पारंपरिक उपायों में मानसिक शांति, भावनात्मक संतुलन, मातृ सम्मान और करुणा को महत्व दिया जाता है।"
     },
+
     3: {
-        "focus": "Creativity and expression",
-        "suggestions": [
-            "Read or learn something new daily.",
-            "Practice writing or communication.",
-            "Share your creative ideas."
+        "planet": "बृहस्पति",
+        "day": ["गुरुवार"],
+        "colors": ["पीला", "हल्का हरा", "हल्का नीला", "बैंगनी"],
+        "metal": ["सोना"],
+        "gemstone": ["पुखराज (Yellow Sapphire)", "सिट्रीन (Citrine)"],
+        "direction": ["उत्तर-पूर्व"],
+        "deity": "भगवान गणेश और देवगुरु बृहस्पति",
+        "mantra": [
+            "ॐ बृं बृहस्पतये नमः",
+            "ॐ गं गणपतये नमः"
         ],
-        "affirmation": "I express my ideas with confidence."
+        "daily_remedies": [
+            "प्रतिदिन अध्ययन और ज्ञानवृद्धि के लिए समय निकालें।",
+            "गुरुजनों और शिक्षकों का सम्मान करें।",
+            "अपनी वाणी में मधुरता और स्पष्टता बनाए रखें।",
+            "अधूरे कार्यों को पूरा करने की आदत विकसित करें।"
+        ],
+        "donation": [
+            "गुरुवार को पीली दाल का दान करें।",
+            "जरूरतमंद विद्यार्थियों को पुस्तकें और अध्ययन सामग्री दें।",
+            "शिक्षा और ज्ञान से जुड़े कार्यों में सहयोग करें।"
+        ],
+        "special_remedy": [
+            "गुरुवार को भगवान गणेश की पूजा करें।",
+            "बृहस्पति मंत्र का श्रद्धापूर्वक जाप करें।",
+            "ज्ञान, शिक्षा और सदाचार को जीवन में महत्व दें।"
+        ],
+        "guidance": "बृहस्पति से संबंधित पारंपरिक उपायों में ज्ञान, गुरु सम्मान, सदाचार, शिक्षा और सकारात्मक मार्गदर्शन को विशेष महत्व दिया जाता है।"
     },
+
     4: {
-        "focus": "Discipline and stability",
-        "suggestions": [
-            "Create a practical daily schedule.",
-            "Break large goals into small tasks.",
-            "Keep your workspace organized."
+        "planet": "राहु",
+        "day": ["शनिवार", "रविवार"],
+        "colors": ["नीला", "हरा", "धूसर"],
+        "metal": ["लोहा", "इस्पात"],
+        "gemstone": ["गोमेद (Hessonite)"],
+        "direction": ["दक्षिण-पश्चिम", "पश्चिम"],
+        "deity": "भगवान शिव",
+        "mantra": [
+            "ॐ रां राहवे नमः",
+            "ॐ नमः शिवाय"
         ],
-        "affirmation": "I build my future with consistency."
+        "daily_remedies": [
+            "जीवन में अनुशासन और नियमितता बनाए रखें।",
+            "किसी भी निर्णय से पहले सभी पक्षों का विश्लेषण करें।",
+            "अधूरे कार्यों को व्यवस्थित ढंग से पूरा करें।",
+            "अनावश्यक विवाद और जल्दबाजी से बचें।"
+        ],
+        "donation": [
+            "जरूरतमंदों को काले या नीले वस्त्र दान करें।",
+            "गरीब और असहाय लोगों की सहायता करें।",
+            "जरूरतमंद विद्यार्थियों को शिक्षा सामग्री दें।"
+        ],
+        "special_remedy": [
+            "शनिवार या निर्धारित पूजा दिवस पर भगवान शिव की आराधना करें।",
+            "राहु मंत्र का श्रद्धापूर्वक जाप कर सकते हैं।",
+            "नियमित सेवा और दान की भावना बनाए रखें।"
+        ],
+        "guidance": "राहु से संबंधित पारंपरिक उपायों में अनुशासन, विवेक, धैर्य और सेवा भावना को विशेष महत्व दिया जाता है।"
     },
+
     5: {
-        "focus": "Adaptability and growth",
-        "suggestions": [
-            "Explore a useful new skill.",
-            "Maintain a healthy routine.",
-            "Pause before making important decisions."
+        "planet": "बुध",
+        "day": ["बुधवार"],
+        "colors": ["हरा", "हल्का नीला", "आसमानी"],
+        "metal": ["कांसा", "चाँदी"],
+        "gemstone": ["पन्ना (Emerald)"],
+        "direction": ["उत्तर"],
+        "deity": "भगवान विष्णु",
+        "mantra": [
+            "ॐ बुं बुधाय नमः",
+            "ॐ नमो भगवते वासुदेवाय"
         ],
-        "affirmation": "I welcome positive change."
+        "daily_remedies": [
+            "प्रतिदिन कुछ नया सीखने का प्रयास करें।",
+            "अपनी वाणी और संवाद शैली में स्पष्टता रखें।",
+            "एक समय में एक महत्वपूर्ण कार्य पूरा करने पर ध्यान दें।",
+            "आर्थिक और व्यक्तिगत निर्णयों में जल्दबाजी से बचें।"
+        ],
+        "donation": [
+            "बुधवार को हरी मूंग का दान करें।",
+            "जरूरतमंद विद्यार्थियों को पुस्तकें और लेखन सामग्री दें।",
+            "पशुओं के लिए हरा चारा उपलब्ध करा सकते हैं।"
+        ],
+        "special_remedy": [
+            "बुधवार को भगवान विष्णु की पूजा करें।",
+            "बुध मंत्र का श्रद्धापूर्वक जाप करें।",
+            "विद्यार्थियों और जरूरतमंदों की शिक्षा में सहयोग करें।"
+        ],
+        "guidance": "बुध से संबंधित पारंपरिक उपायों में बुद्धिमत्ता, संवाद कौशल, अध्ययन, व्यापारिक विवेक और नियमितता को महत्व दिया जाता है।"
     },
+
     6: {
-        "focus": "Harmony and responsibility",
-        "suggestions": [
-            "Spend quality time with loved ones.",
-            "Practice gratitude.",
-            "Balance personal and professional responsibilities."
+        "planet": "शुक्र",
+        "day": ["शुक्रवार"],
+        "colors": ["सफेद", "गुलाबी", "हल्का नीला", "हरा"],
+        "metal": ["चाँदी"],
+        "gemstone": ["हीरा (Diamond)", "ओपल (Opal)"],
+        "direction": ["दक्षिण-पूर्व"],
+        "deity": "माता लक्ष्मी",
+        "mantra": [
+            "ॐ शुं शुक्राय नमः",
+            "ॐ श्रीं महालक्ष्म्यै नमः"
         ],
-        "affirmation": "I create harmony in my life."
+        "daily_remedies": [
+            "अपने घर और आसपास स्वच्छता तथा सुंदरता बनाए रखें।",
+            "परिवार और संबंधों को पर्याप्त समय दें।",
+            "व्यवहार में प्रेम, सम्मान और विनम्रता रखें।",
+            "सुख-सुविधाओं के साथ आर्थिक अनुशासन भी बनाए रखें।"
+        ],
+        "donation": [
+            "शुक्रवार को सफेद मिठाई या चावल का दान करें।",
+            "जरूरतमंद महिलाओं की सहायता करें।",
+            "गरीब कन्याओं की शिक्षा और कल्याण में सहयोग दें।"
+        ],
+        "special_remedy": [
+            "शुक्रवार को माता लक्ष्मी की पूजा करें।",
+            "लक्ष्मी मंत्र का श्रद्धापूर्वक जाप करें।",
+            "घर में स्वच्छता और सकारात्मक वातावरण बनाए रखें।"
+        ],
+        "guidance": "शुक्र से संबंधित पारंपरिक उपायों में प्रेम, सौंदर्य, स्वच्छता, पारिवारिक सामंजस्य और उदारता को महत्व दिया जाता है।"
     },
+
     7: {
-        "focus": "Knowledge and reflection",
-        "suggestions": [
-            "Spend time reading and learning.",
-            "Practice meditation or quiet reflection.",
-            "Maintain a personal journal."
+        "planet": "केतु",
+        "day": ["सोमवार", "गुरुवार"],
+        "colors": ["बैंगनी", "गहरा नीला", "आसमानी", "सफेद"],
+        "metal": ["चाँदी"],
+        "gemstone": ["अमेथिस्ट (Amethyst)"],
+        "direction": ["उत्तर-पूर्व"],
+        "deity": "भगवान शिव",
+        "mantra": [
+            "ॐ कें केतवे नमः",
+            "ॐ नमः शिवाय"
         ],
-        "affirmation": "I grow through knowledge and awareness."
+        "daily_remedies": [
+            "प्रतिदिन ध्यान और आत्मचिंतन के लिए समय निकालें।",
+            "अध्ययन और शोध से जुड़े कार्यों में निरंतरता रखें।",
+            "प्रकृति के साथ समय बिताएँ।",
+            "अपनी भावनाओं को स्पष्ट रूप से व्यक्त करने का अभ्यास करें।"
+        ],
+        "donation": [
+            "जरूरतमंदों को कंबल और वस्त्र दान करें।",
+            "असहाय लोगों और पशुओं की सेवा करें।",
+            "धार्मिक या सामाजिक सेवा कार्यों में सहयोग दें।"
+        ],
+        "special_remedy": [
+            "भगवान शिव की नियमित आराधना करें।",
+            "ॐ नमः शिवाय मंत्र का जाप करें।",
+            "पीपल के वृक्ष और प्रकृति के संरक्षण में सहयोग करें।"
+        ],
+        "guidance": "केतु से संबंधित पारंपरिक उपायों में आध्यात्मिक चिंतन, ध्यान, सेवा, सादगी और आत्मज्ञान को महत्व दिया जाता है।"
     },
+
     8: {
-        "focus": "Goals and organization",
-        "suggestions": [
-            "Set realistic financial goals.",
-            "Review your progress weekly.",
-            "Practice patience and consistency."
+        "planet": "शनि",
+        "day": ["शनिवार"],
+        "colors": ["नीला", "काला", "बैंगनी"],
+        "metal": ["लोहा"],
+        "gemstone": ["नीलम (Blue Sapphire)"],
+        "direction": ["पश्चिम"],
+        "deity": "शनिदेव और भगवान हनुमान",
+        "mantra": [
+            "ॐ शं शनैश्चराय नमः",
+            "ॐ हं हनुमते नमः"
         ],
-        "affirmation": "I work steadily towards my goals."
+        "daily_remedies": [
+            "समय की पाबंदी और अनुशासन बनाए रखें।",
+            "अपने कर्मचारियों और श्रमिकों के साथ सम्मानपूर्वक व्यवहार करें।",
+            "वृद्धजनों और जरूरतमंदों की सहायता करें।",
+            "कठिन परिस्थितियों में धैर्य और ईमानदारी बनाए रखें।"
+        ],
+        "donation": [
+            "शनिवार को काले तिल का दान करें।",
+            "जरूरतमंदों को कंबल या जूते दान करें।",
+            "असहाय और श्रमिक वर्ग की सहायता करें।",
+            "परंपरानुसार तिल के तेल का दान किया जा सकता है।"
+        ],
+        "special_remedy": [
+            "शनिवार को शनिदेव की श्रद्धापूर्वक आराधना करें।",
+            "हनुमान चालीसा का पाठ कर सकते हैं।",
+            "जरूरतमंदों और पशुओं की सेवा करें।",
+            "कौओं और कुत्तों के लिए सुरक्षित भोजन की व्यवस्था करें।"
+        ],
+        "guidance": "शनि से संबंधित पारंपरिक उपायों में कर्म, न्याय, धैर्य, अनुशासन और जरूरतमंदों की सेवा को विशेष महत्व दिया जाता है।"
     },
+
     9: {
-        "focus": "Compassion and service",
-        "suggestions": [
-            "Help someone without expecting a reward.",
-            "Practice patience in difficult situations.",
-            "Make time for meaningful community activities."
+        "planet": "मंगल",
+        "day": ["मंगलवार"],
+        "colors": ["लाल", "गहरा नीला", "केसरिया"],
+        "metal": ["तांबा"],
+        "gemstone": ["मूंगा (Red Coral)"],
+        "direction": ["दक्षिण", "दक्षिण-पूर्व"],
+        "deity": "भगवान हनुमान",
+        "mantra": [
+            "ॐ क्रां क्रीं क्रौं सः भौमाय नमः",
+            "ॐ हं हनुमते नमः"
         ],
-        "affirmation": "I use my strength to make a positive difference."
+        "daily_remedies": [
+            "नियमित व्यायाम और शारीरिक सक्रियता बनाए रखें।",
+            "क्रोध और जल्दबाजी पर नियंत्रण का अभ्यास करें।",
+            "अपनी ऊर्जा को रचनात्मक और समाजोपयोगी कार्यों में लगाएँ।",
+            "कठिन परिस्थितियों में साहस के साथ विवेक भी बनाए रखें।"
+        ],
+        "donation": [
+            "मंगलवार को मसूर दाल का दान करें।",
+            "जरूरतमंदों को लाल वस्त्र दान कर सकते हैं।",
+            "सामाजिक सेवा और जरूरतमंदों की सहायता करें।"
+        ],
+        "special_remedy": [
+            "मंगलवार को हनुमान जी की आराधना करें।",
+            "हनुमान चालीसा का पाठ करें।",
+            "मंगल मंत्र का श्रद्धापूर्वक जाप करें।"
+        ],
+        "guidance": "मंगल से संबंधित पारंपरिक उपायों में साहस, आत्मसंयम, अनुशासन और सेवा भावना को महत्व दिया जाता है।"
     }
 }
 
+
+# ============================================================
+# 2. MASTER NUMBER REMEDIES
+# ============================================================
+
+MASTER_REMEDIES = {
+
+    11: {
+        "name": "मास्टर नंबर 11",
+        "focus": "अंतर्ज्ञान, प्रेरणा और भावनात्मक संतुलन",
+        "remedies": [
+            "प्रतिदिन ध्यान और आत्मचिंतन के लिए समय निकालें।",
+            "अपनी रचनात्मक प्रतिभा को सकारात्मक कार्यों में लगाएँ।",
+            "भावनात्मक संतुलन और पर्याप्त विश्राम पर ध्यान दें।",
+            "जरूरतमंद लोगों को मार्गदर्शन और सहयोग दें।"
+        ],
+        "mantra": "ॐ नमः शिवाय",
+        "donation": "सफेद वस्त्र, भोजन या शिक्षा सामग्री का दान कर सकते हैं।"
+    },
+
+    22: {
+        "name": "मास्टर नंबर 22",
+        "focus": "निर्माण, संगठन और बड़े लक्ष्यों को पूरा करना",
+        "remedies": [
+            "बड़े लक्ष्यों को छोटे चरणों में बाँटकर कार्य करें।",
+            "प्रतिदिन समय प्रबंधन और अनुशासन बनाए रखें।",
+            "समाजोपयोगी निर्माण और विकास कार्यों में सहयोग दें।",
+            "काम और व्यक्तिगत जीवन के बीच संतुलन रखें।"
+        ],
+        "mantra": "ॐ गं गणपतये नमः",
+        "donation": "विद्यार्थियों को पुस्तकें, लेखन सामग्री और शिक्षा सहायता दें।"
+    },
+
+    33: {
+        "name": "मास्टर नंबर 33",
+        "focus": "करुणा, सेवा और मार्गदर्शन",
+        "remedies": [
+            "नियमित रूप से जरूरतमंदों की सहायता करें।",
+            "अपनी क्षमताओं और सीमाओं का सम्मान करें।",
+            "शिक्षा और मार्गदर्शन के कार्यों में योगदान दें।",
+            "भावनात्मक संतुलन और आत्मदेखभाल पर ध्यान दें।"
+        ],
+        "mantra": "ॐ श्रीं महालक्ष्म्यै नमः",
+        "donation": "भोजन, वस्त्र और शिक्षा सामग्री का दान कर सकते हैं।"
+    }
+}
+
+
+# ============================================================
+# 3. GET NUMBER REMEDIES
+# ============================================================
 
 def get_remedies(number):
 
-    if number not in range(1, 10):
-        raise ValueError("Number must be between 1 and 9")
+    number = int(number)
 
-    return REMEDIES[number]
+    if number in REMEDIES:
+        return REMEDIES[number]
+
+    if number in MASTER_REMEDIES:
+        return MASTER_REMEDIES[number]
+
+    raise ValueError("अंक 1 से 9 या मास्टर नंबर 11, 22, 33 होना चाहिए।")
 
 
-# ASTROVEDA - LO SHU MISSING NUMBER REMEDIES
-# Traditional numerology reference database
+# ============================================================
+# 4. GET MANTRAS
+# ============================================================
 
-LOSHU_MISSING_REMEDIES = {
+def get_mantras(number):
 
-    1: {
-        "theme": "आत्मविश्वास और अभिव्यक्ति",
-        "traditional_interpretation": (
-            "पारंपरिक Lo Shu मान्यता में अंक 1 "
-            "अभिव्यक्ति, योजना और आत्मविश्वास से जुड़ा है।"
-        ),
-        "remedies": [
-            "घर के उत्तर दिशा में छोटा फाउंटेन या एक्वेरियम रखे।",
-            "दाहिने हाथ में लाल धागा पहनने का पारंपरिक उपाय बताया गया है।",
-            "सूर्य यंत्र की पूजा एक पारंपरिक आध्यात्मिक उपाय है।"
-        ]
-    },
+    data = get_remedies(number)
 
-    2: {
-        "theme": "धैर्य और संबंध",
-        "traditional_interpretation": (
-            "अंक 2 को संवेदनशीलता, धैर्य और पारिवारिक "
-            "सामंजस्य से जोड़ा जाता है।"
-        ),
-        "remedies": [
-            "दक्षिण-पश्चिम दिशा में बिना पानी वाले पर्वत का चित्र रख सकते है।",
-            "मोती या क्रिस्टल की माला पहनने का पारंपरिक सुझाव मिलता है।",
-            "चाँदी के गिलास में पानी पीने का पारंपरिक उपाय बताया गया है।",
-            "घर में चाँदी के हंसों का जोड़ा रखने की मान्यता है।",
-            "शिवलिंग पर जल अर्पित करना।",
-            "चावल या चीनी का दान करना।"
-        ]
-    },
+    if "mantra" in data:
+        return data["mantra"]
 
-    3: {
-        "theme": "ज्ञान और रचनात्मकता",
-        "traditional_interpretation": (
-            "अंक 3 को ज्ञान, शिक्षा, स्वास्थ्य और "
-            "रचनात्मकता से जोड़ा जाता है।"
-        ),
-        "remedies": [
-            "पूर्व दिशा में हरे पौधों या प्राकृतिक हरियाली का चित्र रखना।",
-            "तुलसी की माला या पाँच मुखी रुद्राक्ष धारण करना।",
-            "लकड़ी से बनी उपयोगी वस्तुओं का प्रयोग करना।",
-            "गुरुजनों और बुजुर्गों का सम्मान करना।"
-        ]
-    },
+    return []
 
-    4: {
-        "theme": "अनुशासन और व्यवस्था",
-        "traditional_interpretation": (
-            "अंक 4 को व्यावहारिकता, व्यवस्था और "
-            "अनुशासन से जोड़ा जाता है।"
-        ),
-        "remedies": [
-            "तुलसी की माला या पाँच मुखी रुद्राक्ष धारण कर सकते है।",
-            "नारियल का दान करना।",
-            "घर और आसपास स्वच्छता बनाए रखना।",
-            "दक्षिण-पूर्व दिशा में हरे पौधों का चित्र रखना।",
-            "लकड़ी से बनी उपयोगी वस्तुओं का प्रयोग करना।"
-        ]
-    },
 
-    5: {
-        "theme": "संचार और संतुलन",
-        "traditional_interpretation": (
-            "अंक 5 को संवाद, संतुलन और निर्णय क्षमता "
-            "से जोड़ा जाता है।"
-        ),
-        "remedies": [
-            "क्वार्ट्ज क्रिस्टल रखने का पारंपरिक सुझाव है।",
-            "घर के मध्य भाग को साफ और व्यवस्थित रखना।",
-            "मध्य भाग में बिना पानी वाले पर्वत का चित्र रखने की मान्यता है।",
-            "महत्वपूर्ण निर्णयों से पहले सोच-विचार की आदत विकसित करना।"
-        ]
-    },
+# ============================================================
+# 5. GET DAILY REMEDIES
+# ============================================================
 
-    6: {
-        "theme": "परिवार और जिम्मेदारी",
-        "traditional_interpretation": (
-            "अंक 6 को परिवार, जिम्मेदारी, आराम और "
-            "सामंजस्य से जोड़ा जाता है।"
-        ),
-        "remedies": [
-            "महिलाओं का सम्मान और जरूरतमंदों की सहायता करना।",
-            "विवाहित महिला को अपनी इच्छा और सामर्थ्य के अनुसार उपहार देना।",
-            "उत्तर-पश्चिम दिशा में छह छड़ों वाली विंड चाइम रखने की मान्यता है।",
-            "सोने के रंग की घड़ी या ब्रेसलेट पहनने का पारंपरिक सुझाव मिलता है।",
-            "महत्वपूर्ण अवसरों पर पीले रंग के कपड़े पहनना।"
-        ]
-    },
+def get_daily_remedies(number):
 
-    7: {
-        "theme": "मानसिक शांति और आध्यात्मिकता",
-        "traditional_interpretation": (
-            "अंक 7 को आत्मचिंतन, मानसिक शांति और "
-            "आध्यात्मिक रुचि से जोड़ा जाता है।"
-        ),
-        "remedies": [
-            "चाँदी की चेन वाली घड़ी या ब्रेसलेट पहन सकते है।",
-            "पश्चिम दिशा में सात छड़ों वाली विंड चाइम रखना।",
-            "कुत्तों को भोजन और सेवा देना।",
-            "सफेद, हल्के नीले या हल्के हरे रंग का प्रयोग करना।"
-        ]
-    },
+    data = get_remedies(number)
 
-    8: {
-        "theme": "ज्ञान और निर्णय क्षमता",
-        "traditional_interpretation": (
-            "अंक 8 को ज्ञान, वित्तीय अनुशासन और "
-            "निर्णय क्षमता से जोड़ा जाता है।"
-        ),
-        "remedies": [
-            "उत्तर-पूर्व दिशा में क्रिस्टल रखने की पारंपरिक मान्यता है।",
-            "उत्तर-पूर्व दिशा में जल से भरा कलश रखना।",
-            "जरूरतमंदों को भोजन वितरित करना।",
-            "वित्तीय मामलों में नियमित योजना और अनुशासन बनाए रखना।",
-            "विनम्रता और सेवा भाव विकसित करना।"
-        ]
-    },
+    return data.get(
+        "daily_remedies",
+        data.get("remedies", [])
+    )
 
-    9: {
-        "theme": "साहस और प्रतिष्ठा",
-        "traditional_interpretation": (
-            "अंक 9 को साहस, पहचान, प्रतिष्ठा और "
-            "मानवीय संवेदना से जोड़ा जाता है।"
-        ),
-        "remedies": [
-            "दक्षिण दिशा में अग्नि या प्रकाश का चित्र रखने से लाभ होगा है।",
-            "दक्षिण दिशा में लाल प्रकाश का प्रयोग करना।",
-            "लाल धागा पहनने का पारंपरिक उपाय बताया गया है।",
-            "हनुमान मंदिर में दर्शन और प्रार्थना करना।",
-            "जरूरतमंदों की सहायता और सेवा करना।"
-        ]
+
+# ============================================================
+# 6. GET DONATION REMEDIES
+# ============================================================
+
+def get_donation_remedies(number):
+
+    data = get_remedies(number)
+
+    donation = data.get("donation")
+
+    if donation is None:
+        return []
+
+    if isinstance(donation, str):
+        return [donation]
+
+    return donation
+
+
+# ============================================================
+# 7. GET SPECIAL REMEDIES
+# ============================================================
+
+def get_special_remedies(number):
+
+    data = get_remedies(number)
+
+    return data.get("special_remedy", [])
+
+
+# ============================================================
+# 8. GET LUCKY ELEMENTS
+# ============================================================
+
+def get_lucky_elements(number):
+
+    data = get_remedies(number)
+
+    return {
+        "planet": data.get("planet", ""),
+        "days": data.get("day", []),
+        "colors": data.get("colors", []),
+        "metal": data.get("metal", []),
+        "gemstone": data.get("gemstone", []),
+        "direction": data.get("direction", []),
+        "deity": data.get("deity", "")
     }
-}
 
 
-def get_loshu_missing_remedies(missing_numbers):
+# ============================================================
+# 9. COMPLETE REMEDY REPORT
+# ============================================================
 
-    results = []
+def generate_remedy_report(number):
 
-    for number in missing_numbers:
+    data = get_remedies(number)
 
-        if number in LOSHU_MISSING_REMEDIES:
+    report = []
 
-            remedy_data = LOSHU_MISSING_REMEDIES[number]
+    report.append("ASTROVEDA")
+    report.append("व्यक्तिगत अंक ज्योतिष उपाय")
+    report.append("=" * 50)
 
-            results.append({
-                "number": number,
-                "theme": remedy_data["theme"],
-                "interpretation": remedy_data[
-                    "traditional_interpretation"
-                ],
-                "remedies": remedy_data["remedies"]
-            })
+    report.append(f"अंक: {number}")
 
-    return results
+    if "planet" in data:
 
-# ASTROVEDA - REPEATED NUMBER ANALYSIS
+        report.append(f"संबंधित ग्रह: {data['planet']}")
+        report.append(f"शुभ दिन: {', '.join(data['day'])}")
+        report.append(f"शुभ रंग: {', '.join(data['colors'])}")
+        report.append(f"धातु: {', '.join(data['metal'])}")
+        report.append(f"रत्न: {', '.join(data['gemstone'])}")
+        report.append(f"शुभ दिशा: {', '.join(data['direction'])}")
+        report.append(f"आराध्य देव: {data['deity']}")
 
-REPEATED_NUMBER_REMEDIES = {
+        report.append("\nमंत्र:")
+        for mantra in data["mantra"]:
+            report.append(f"• {mantra}")
 
-    1: {
-        "theme": "Leadership and Self Expression",
-        "analysis": "Repeated 1 is traditionally associated with strong independence, initiative and self-expression.",
-        "remedies": [
-            "Practise listening carefully before making decisions.",
-            "Offer water to the Sun as a traditional spiritual practice.",
-            "Use daily reflection to balance confidence with humility."
-        ]
-    },
+        report.append("\nदैनिक उपाय:")
+        for item in data["daily_remedies"]:
+            report.append(f"• {item}")
 
-    2: {
-        "theme": "Sensitivity and Relationships",
-        "analysis": "Repeated 2 is traditionally associated with sensitivity, emotions and relationships.",
-        "remedies": [
-            "Practise meditation and emotional awareness.",
-            "Offer water to Shivling as a traditional practice.",
-            "Donate rice or sugar according to your capacity."
-        ]
-    },
+        report.append("\nदान:")
+        for item in data["donation"]:
+            report.append(f"• {item}")
 
-    3: {
-        "theme": "Knowledge and Expression",
-        "analysis": "Repeated 3 is traditionally associated with learning, creativity and communication.",
-        "remedies": [
-            "Respect teachers and share knowledge with others.",
-            "Read spiritual or educational literature regularly.",
-            "Donate books or educational materials."
-        ]
-    },
+        report.append("\nविशेष उपाय:")
+        for item in data["special_remedy"]:
+            report.append(f"• {item}")
 
-    4: {
-        "theme": "Planning and Practical Thinking",
-        "analysis": "Repeated 4 is traditionally associated with organization, planning and practical thinking.",
-        "remedies": [
-            "Maintain an organized living and working space.",
-            "Donate useful items to people in need.",
-            "Develop a consistent daily routine."
-        ]
-    },
+        report.append("\nमार्गदर्शन:")
+        report.append(data["guidance"])
 
-    5: {
-        "theme": "Communication and Balance",
-        "analysis": "Repeated 5 is traditionally associated with communication, adaptability and activity.",
-        "remedies": [
-            "Practise thoughtful communication.",
-            "Spend time in nature and maintain a balanced routine.",
-            "Donate green vegetables or stationery to those in need."
-        ]
-    },
+    else:
 
-    6: {
-        "theme": "Family and Responsibility",
-        "analysis": "Repeated 6 is traditionally associated with family, comfort and responsibility.",
-        "remedies": [
-            "Respect women and support family members.",
-            "Donate clothes or useful household items.",
-            "Practise balance between comfort and responsibility."
-        ]
-    },
+        report.append(f"विशेष केंद्र: {data['focus']}")
+        report.append(f"मंत्र: {data['mantra']}")
 
-    7: {
-        "theme": "Reflection and Spirituality",
-        "analysis": "Repeated 7 is traditionally associated with introspection and spiritual interests.",
-        "remedies": [
-            "Help and care for animals, especially dogs.",
-            "Practise meditation and self-reflection.",
-            "Donate food to people in need."
-        ]
-    },
+        report.append("\nउपाय:")
+        for item in data["remedies"]:
+            report.append(f"• {item}")
 
-    8: {
-        "theme": "Discipline and Responsibility",
-        "analysis": "Repeated 8 is traditionally associated with ambition, discipline and responsibility.",
-        "remedies": [
-            "Practise financial discipline and maintain clear records.",
-            "Respect workers and people from every background.",
-            "Donate food or essential supplies to those in need."
-        ]
-    },
+        report.append("\nदान:")
+        report.append(data["donation"])
 
-    9: {
-        "theme": "Courage and Recognition",
-        "analysis": "Repeated 9 is traditionally associated with courage, energy and recognition.",
-        "remedies": [
-            "Practise patience before taking important decisions.",
-            "Visit Hanuman temple if aligned with your beliefs.",
-            "Participate in charitable and community service."
-        ]
+    report.append("\n" + "=" * 50)
+    report.append(
+        "ये उपाय पारंपरिक अंक ज्योतिष की मान्यताओं पर आधारित हैं।"
+    )
+    report.append(
+        "रत्न धारण करने से पहले योग्य विशेषज्ञ से व्यक्तिगत सलाह लें।"
+    )
+
+    return "\n".join(report)
+
+
+# ============================================================
+# 10. MULANK + BHAGYANK REMEDY COMBINATION
+# ============================================================
+
+def generate_combined_remedies(mulank, bhagyank):
+
+    mulank = int(mulank)
+    bhagyank = int(bhagyank)
+
+    mulank_data = get_remedies(mulank)
+    bhagyank_data = get_remedies(bhagyank)
+
+    return {
+        "mulank": {
+            "number": mulank,
+            "mantras": get_mantras(mulank),
+            "daily_remedies": get_daily_remedies(mulank),
+            "special_remedies": get_special_remedies(mulank),
+            "donations": get_donation_remedies(mulank)
+        },
+        "bhagyank": {
+            "number": bhagyank,
+            "mantras": get_mantras(bhagyank),
+            "daily_remedies": get_daily_remedies(bhagyank),
+            "special_remedies": get_special_remedies(bhagyank),
+            "donations": get_donation_remedies(bhagyank)
+        }
     }
-}
 
 
-def get_repeated_number_remedies(repeated_numbers):
+# ============================================================
+# 11. QUICK REMEDY SUMMARY
+# ============================================================
 
-    results = []
+def get_remedy_summary(number):
 
-    for number, count in repeated_numbers.items():
+    data = get_remedies(number)
 
-        if number in REPEATED_NUMBER_REMEDIES and count > 1:
-
-            data = REPEATED_NUMBER_REMEDIES[number]
-
-            results.append({
-                "number": number,
-                "count": count,
-                "theme": data["theme"],
-                "analysis": data["analysis"],
-                "remedies": data["remedies"]
-            })
-
-    return results
+    return {
+        "number": number,
+        "mantras": get_mantras(number),
+        "daily_remedies": get_daily_remedies(number),
+        "donations": get_donation_remedies(number),
+        "special_remedies": get_special_remedies(number)
+    }
 
 
+# ============================================================
+# END OF ASTROVEDA NUMEROLOGY REMEDIES ENGINE
+# ============================================================
