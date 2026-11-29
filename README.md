@@ -1,0 +1,2 @@
+# ASTROVEDA
+Ancient Wisdom. Personal Insights.ASTROLOGY • NUMEROLOGY • PERSONAL ANALYSIS
