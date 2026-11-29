@@ -35,6 +35,34 @@ menu = st.sidebar.radio(
     ]
 )
 
+# HOME DASHBOARD
+
+if menu == "🏠 Home":
+
+    st.title("🔱 ASTROVEDA")
+    st.subheader("Numerology & Astrology Guidance")
+
+    st.write(
+        "अंकों के माध्यम से व्यक्तित्व, जीवन की संभावनाओं "
+        "और व्यक्तिगत मार्गदर्शन का विस्तृत विश्लेषण।"
+    )
+
+    st.divider()
+
+    col1, col2 = st.columns(2)
+
+    with col1:
+        st.info("🔢 Numerology Analysis")
+        st.info("🔲 Lo Shu Grid Analysis")
+        st.info("💎 Personalized Remedies")
+
+    with col2:
+        st.info("🔤 Name Numerology")
+        st.info("❤️ Compatibility Analysis")
+        st.info("📜 Complete Client Report")
+
+    st.caption("ASTROVEDA | ज्ञान • अंक • मार्गदर्शन")
+
 st.markdown("""
 <style>
 .stApp {
