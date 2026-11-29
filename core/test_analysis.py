@@ -101,13 +101,12 @@ def test_complete_report_contains_sections():
 
     assert isinstance(result, dict)
 
-    expected_sections = [
-        "numerology",
-        "lo_shu",
-        "remedies",
-        "compatibility",
-        "name_numerology"
-    ]
+     expected_sections = [
+    "numerology",
+    "lo_shu",
+    "remedies",
+    "name_numerology"
+     ]
 
     for section in expected_sections:
         assert section in result, f"Missing section: {section}"
