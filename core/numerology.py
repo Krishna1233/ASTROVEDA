@@ -1,51 +1,96 @@
+ """
+ASTROVEDA – Numerology Engine
+Source basis: user-provided Mulank 1–9 and Life Path change-handling reference images.
 
-def reduce_to_single_digit(number):
+No third-party packages required.
+This module calculates Mulank, Bhagyank/Life Path and Pythagorean name number,
+and creates a detailed Hindi consultation report.
+"""
+
+from datetime import date
+import re
+
+# ---------------------------------------------------------------------
+# CORE CALCULATIONS
+# ---------------------------------------------------------------------
+
+PYTHAGOREAN_MAP = {
+    **dict.fromkeys("AJS", 1), **dict.fromkeys("BKT", 2),
+    **dict.fromkeys("CLU", 3), **dict.fromkeys("DMV", 4),
+    **dict.fromkeys("ENW", 5), **dict.fromkeys("FOX", 6),
+    **dict.fromkeys("GPY", 7), **dict.fromkeys("HQZ", 8),
+    **dict.fromkeys("IR", 9),
+}
+
+MASTER_NUMBERS = (11, 22, 33)
+
+
+def digit_sum(number):
+    """Reduce a positive integer to one digit."""
+    number = abs(int(number))
     while number > 9:
         number = sum(int(digit) for digit in str(number))
     return number
 
 
-def calculate_mulank(day):
-    if not isinstance(day, int) or not 1 <= day <= 31:
-        raise ValueError("Day must be between 1 and 31")
-
-    return reduce_to_single_digit(day)
-
-
-def calculate_bhagyank(day, month, year):
-    from datetime import date
-
-    date(day, month, year)
-
-    dob = f"{day:02d}{month:02d}{year:04d}"
-    total = sum(int(digit) for digit in dob)
-
-    return reduce_to_single_digit(total)
+def reduce_number(number, preserve_master=True):
+    """Reduce a number, optionally retaining 11, 22 and 33."""
+    number = abs(int(number))
+    if preserve_master and number in MASTER_NUMBERS:
+        return number
+    while number > 9:
+        number = sum(int(digit) for digit in str(number))
+        if preserve_master and number in MASTER_NUMBERS:
+            return number
+    return number
 
 
-def calculate_name_number(name):
-    letter_values = {
-        "A": 1, "I": 1, "J": 1, "Q": 1, "Y": 1,
-        "B": 2, "K": 2, "R": 2,
-        "C": 3, "G": 3, "L": 3, "S": 3,
-        "D": 4, "M": 4, "T": 4,
-        "E": 5, "H": 5, "N": 5, "X": 5,
-        "U": 6, "V": 6, "W": 6,
-        "O": 7, "Z": 7,
-        "F": 8, "P": 8
-    }
+def calculate_mulank(birth_date):
+    """
+    Mulank is calculated from the day of birth only.
+    Accepts date object or a string in DD-MM-YYYY / DD-MM-YY format.
+    """
+    if isinstance(birth_date, str):
+        cleaned = birth_date.strip().replace("/", "-").replace(".", "-")
+        day = int(cleaned.split("-")[0])
+    elif isinstance(birth_date, date):
+        day = birth_date.day
+    else:
+        day = int(birth_date)
 
-    if not isinstance(name, str) or not name.strip():
-        raise ValueError("Please enter a valid name")
+    if not 1 <= day <= 31:
+        raise ValueError("जन्म तारीख 1 से 31 के बीच होनी चाहिए।")
+    return digit_sum(day)
 
-    total = sum(
-        letter_values.get(letter, 0)
-        for letter in name.upper()
-        if letter.isalpha()
-    )
 
-    if total == 0:
-        raise ValueError("No valid letters found")
+def calculate_bhagyank(birth_date):
+    """
+    Bhagyank / Life Path: add every digit of DDMMYYYY.
+    Master totals 11, 22 and 33 are retained.
+    """
+    if isinstance(birth_date, str):
+        digits = re.sub(r"\D", "", birth_date)
+        if len(digits) != 8:
+            raise ValueError("कृपया जन्मतिथि DD-MM-YYYY format में दें।")
+    elif isinstance(birth_date, date):
+        digits = birth_date.strftime("%d%m%Y")
+    else:
+        raise TypeError("जन्मतिथि date object या DD-MM-YYYY string होनी चाहिए।")
 
-    return reduce_to_single_digit(total)
+    total = sum(int(x) for x in digits)
+    return reduce_number(total, preserve_master=True)
 
+
+def calculate_name_number(full_name):
+    """Pythagorean name number for English/Roman-letter spelling."""
+    total = 0
+    for char in str(full_name).upper():
+        total += PYTHAGOREAN_MAP.get(char, 0)
+    return reduce_number(total, preserve_master=True)
+
+
+# ---------------------------------------------------------------------
+# MULANK PROFILES – COMPILED FROM THE PROVIDED REFERENCE IMAGES
+# ---------------------------------------------------------------------
+
+MULANK_PROFILES = {
