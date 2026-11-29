@@ -24,3 +24,34 @@ def test_analysis_functions_exist():
 
 def test_analysis_imports_successfully():
     assert analysis is not None
+
+def test_mulank_calculation():
+    result = analysis.calculate_mulank(15)
+    assert result == 6
+
+
+def test_bhagyank_calculation():
+    result = analysis.calculate_bhagyank(15, 8, 1990)
+    assert result in (6, 33)
+
+
+def test_lo_shu_calculation():
+    result = analysis.get_lo_shu_analysis(
+        15, 8, 1990
+    )
+
+    assert "analysis" in result
+    assert "report" in result
+    assert "summary" in result
+
+    assert result["analysis"]["birth_date"] == "15-08-1990"
+
+
+def test_lo_shu_missing_numbers():
+    result = analysis.get_lo_shu_analysis(
+        15, 8, 1990
+    )
+
+    missing = result["summary"]["missing_numbers"]
+
+    assert missing == [2, 3, 4, 6, 7]
