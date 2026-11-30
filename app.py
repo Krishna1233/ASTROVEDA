@@ -285,6 +285,7 @@ elif menu == "🔲 Lo Shu Grid":
 
         submit = st.form_submit_button("Lo Shu Analysis करें")
 
+    
     if submit:
 
         result = get_lo_shu_analysis(
@@ -296,51 +297,126 @@ elif menu == "🔲 Lo Shu Grid":
 
         st.success("Lo Shu Analysis तैयार है!")
 
-        
-        st.markdown("""
-        <style>
-        .astro-report {
-            background: linear-gradient(135deg, #14213D, #1B2D4A);
-            border: 1px solid #D8B56D;
-            border-radius: 12px;
-            padding: 18px;
-            margin: 12px 0;
-            color: #F5EAD1 !important;
-            white-space: pre-wrap;
-            overflow-wrap: anywhere;
-            line-height: 1.8;
-        }
-        .astro-report * {
-            color: #F5EAD1 !important;
-        }
-        .astro-heading {
-            color: #E5C681 !important;
-            font-size: 20px;
-            font-weight: bold;
-            margin-top: 20px;
-        }
-        </style>
-        """, unsafe_allow_html=True)
+        # GET ANALYSIS DATA
+        analysis = result.get("analysis", {})
 
-        st.markdown('<div class="astro-heading">विश्लेषण</div>', unsafe_allow_html=True)
-        st.markdown(
-            '<div class="astro-report">' + str(result["analysis"]) + '</div>',
-            unsafe_allow_html=True
-        )
+        if isinstance(analysis, dict):
 
-        st.markdown('<div class="astro-heading">विस्तृत रिपोर्ट</div>', unsafe_allow_html=True)
-        st.markdown(
-            '<div class="astro-report">' + str(result["report"]) + '</div>',
-            unsafe_allow_html=True
-        )
+            # 1. LO SHU GRID
+            st.subheader("🔲 आपका Lo Shu Grid")
 
-        st.markdown('<div class="astro-heading">संक्षिप्त जानकारी</div>', unsafe_allow_html=True)
-        st.markdown(
-            '<div class="astro-report">' + str(result["summary"]) + '</div>',
-            unsafe_allow_html=True
-        )
-        st.write(result["summary"]
-        )
+            grid = analysis.get("grid_display", [])
+
+            if grid:
+                for row in grid:
+                    cols = st.columns(3)
+
+                    for i, number in enumerate(row):
+                        with cols[i]:
+                            st.markdown(
+                                f"""
+                                <div style="
+                                    background:linear-gradient(135deg,#14213D,#1B2D4A);
+                                    border:1px solid #D8B56D;
+                                    border-radius:12px;
+                                    padding:22px 5px;
+                                    text-align:center;
+                                    color:#E5C681;
+                                    font-size:25px;
+                                    font-weight:bold;
+                                    margin-bottom:10px;">
+                                    {number}
+                                </div>
+                                """,
+                                unsafe_allow_html=True
+                            )
+
+            # 2. NUMBER ANALYSIS
+            st.subheader("✨ अंक विश्लेषण")
+
+            st.write(
+                "**उपस्थित अंक:**",
+                [n for n, count in analysis.get(
+                    "number_counts", {}
+                ).items() if count > 0]
+            )
+
+            st.write(
+                "**अनुपस्थित अंक:**",
+                analysis.get("missing_numbers", [])
+            )
+
+            st.write(
+                "**दोहराए गए अंक:**",
+                analysis.get("repeated_numbers", {})
+            )
+
+            # 3. PLANES ANALYSIS
+            st.subheader("🌟 जीवन के विभिन्न तल")
+
+            planes = analysis.get("planes", {})
+
+            for key, plane in planes.items():
+
+                st.markdown(f"### {plane['name']}")
+
+                st.write("स्थिति:", plane["status"])
+
+                st.write(plane["description"])
+
+                st.write(plane["interpretation"])
+
+                st.divider()
+
+            # 4. MISSING NUMBER REMEDIES
+            st.subheader("💎 अनुपस्थित अंकों के उपाय")
+
+            for item in analysis.get("missing_remedies", []):
+
+                st.markdown(f"### अंक {item['number']} — {item['quality']}")
+
+                st.write("संबंधित ग्रह:", item["planet"])
+
+                st.write("चुनौती:", item["challenge"])
+
+                st.write("उपाय:", item["remedy"])
+
+                st.write("मार्गदर्शन:", item["guidance"])
+
+                st.divider()
+
+            # 5. REPEATED NUMBER ANALYSIS
+            st.subheader("🔱 दोहराए गए अंकों का विश्लेषण")
+
+            for item in analysis.get("repeated_insights", []):
+
+                st.markdown(
+                    f"### अंक {item['number']} ({item['count']} बार)"
+                )
+
+                st.write("गुण:", item["quality"])
+
+                st.write("सकारात्मक पक्ष:", item["strength"])
+
+                st.write("संतुलन:", item["balance"])
+
+                st.write("मार्गदर्शन:", item["guidance"])
+
+                st.divider()
+
+        else:
+            st.error("विश्लेषण डेटा सही प्रारूप में उपलब्ध नहीं है।")
+
+        # 6. ADDITIONAL REPORT
+        if result.get("report"):
+            st.subheader("📜 विस्तृत रिपोर्ट")
+            st.write(result["report"])
+
+        if result.get("summary"):
+            st.subheader("📌 संक्षिप्त जानकारी")
+            st.write(result["summary"])
+
+       
  
 # REMEDIES ANALYSIS
 
