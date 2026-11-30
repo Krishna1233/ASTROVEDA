@@ -333,20 +333,79 @@ elif menu == "🔲 Lo Shu Grid":
             </style>
             """, unsafe_allow_html=True)
 
+             
+            st.subheader("🔲 आपका Lo Shu Grid")
+
+            grid = analysis.get("grid_display", [])
+
+            planet_names = {
+                1: "SUN",
+                2: "MOON",
+                3: "JUPITER",
+                4: "RAHU",
+                5: "MERCURY",
+                6: "VENUS",
+                7: "KETU",
+                8: "SATURN",
+                9: "MARS"
+            }
+
+            st.markdown("""
+            <style>
+            .loshu-grid {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 8px;
+                max-width: 480px;
+                margin: 20px auto;
+            }
+
+            .loshu-cell {
+                aspect-ratio: 1 / 1;
+                background: linear-gradient(135deg, #14213D, #263B5C);
+                border: 2px solid #D8B56D;
+                border-radius: 12px;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 5px;
+            }
+
+            .loshu-number {
+                color: #E5C681;
+                font-size: 30px;
+                font-weight: bold;
+            }
+
+            .loshu-planet {
+                color: #F5EAD1;
+                font-size: 11px;
+                font-weight: bold;
+            }
+            </style>
+            """, unsafe_allow_html=True)
+
             if grid:
                 grid_html = '<div class="loshu-grid">'
 
                 for row in grid:
-                    for number in row:
-                        grid_html += (
-                            '<div class="loshu-cell">'
-                            + str(number)
-                            + '</div>'
-                        )
+                    for number_text in row:
+
+                        number = int(str(number_text)[0])
+                        planet = planet_names[number]
+
+                        grid_html += f"""
+                        <div class="loshu-cell">
+                            <div class="loshu-number">{number_text}</div>
+                            <div class="loshu-planet">{planet}</div>
+                        </div>
+                        """
 
                 grid_html += '</div>'
 
-                st.markdown(grid_html, unsafe_allow_html=True)                               
+                st.markdown(grid_html, unsafe_allow_html=True)
+                               
 
             # 2. NUMBER ANALYSIS
             st.subheader("✨ अंक विश्लेषण")
