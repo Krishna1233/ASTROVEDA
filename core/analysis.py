@@ -940,24 +940,23 @@ def get_lo_shu_analysis(day, month, year, name=None):
 
 
 def get_missing_numbers(day, month, year):
-
     date_digits = str(day) + str(month) + str(year)
 
-    present_numbers = [
-        int(digit)
-        for digit in date_digits
-        if digit.isdigit() and digit != "0"
-    ]
+    counts = {number: 0 for number in range(1, 10)}
 
-    counts = {}
+    for digit in date_digits:
+        if digit.isdigit() and digit != "0":
+            counts[int(digit)] += 1
 
-    for number in present_numbers:
-        counts[number] = counts.get(number, 0) + 1
+    present_numbers = {
+        number: count
+        for number, count in counts.items()
+        if count > 0
+    }
 
     missing_numbers = [
-        number
-        for number in range(1, 10)
-        if number not in counts
+        number for number, count in counts.items()
+        if count == 0
     ]
 
     repeated_numbers = {
@@ -967,9 +966,99 @@ def get_missing_numbers(day, month, year):
     }
 
     return {
-        "present_numbers": counts,
+        "present_numbers": present_numbers,
         "missing_numbers": missing_numbers,
         "repeated_numbers": repeated_numbers
+    }
+
+
+def get_number_planet(number):
+    planets = {
+        1: "सूर्य (Sun)",
+        2: "चंद्र (Moon)",
+        3: "बृहस्पति (Jupiter)",
+        4: "राहु (Rahu)",
+        5: "बुध (Mercury)",
+        6: "शुक्र (Venus)",
+        7: "केतु (Ketu)",
+        8: "शनि (Saturn)",
+        9: "मंगल (Mars)"
+    }
+    return planets.get(number, "Unknown")
+
+
+def get_number_characteristics(number):
+    characteristics = {
+        1: "नेतृत्व, आत्मविश्वास और स्वतंत्रता",
+        2: "सहयोग, संवेदनशीलता और कूटनीति",
+        3: "ज्ञान, रचनात्मकता और अभिव्यक्ति",
+        4: "व्यवस्था, अनुशासन और व्यावहारिक सोच",
+        5: "बुद्धिमत्ता, संवाद और अनुकूलन",
+        6: "प्रेम, जिम्मेदारी और सामंजस्य",
+        7: "आत्मचिंतन, शोध और आध्यात्मिकता",
+        8: "कर्म, धैर्य और प्रबंधन",
+        9: "साहस, ऊर्जा और सेवा"
+    }
+    return characteristics.get(number, "जानकारी उपलब्ध नहीं")
+
+
+def get_lucky_details(number):
+    lucky_details = {
+        1: {"colour": "गोल्डन, नारंगी", "day": "रविवार"},
+        2: {"colour": "सफेद, क्रीम", "day": "सोमवार"},
+        3: {"colour": "पीला", "day": "गुरुवार"},
+        4: {"colour": "नीला, ग्रे", "day": "शनिवार"},
+        5: {"colour": "हरा", "day": "बुधवार"},
+        6: {"colour": "गुलाबी, सफेद", "day": "शुक्रवार"},
+        7: {"colour": "हल्का पीला", "day": "सोमवार"},
+        8: {"colour": "गहरा नीला, काला", "day": "शनिवार"},
+        9: {"colour": "लाल, मैरून", "day": "मंगलवार"}
+    }
+    return lucky_details.get(number, {})
+
+
+MISSING_NUMBER_GUIDANCE = {
+    1: "आत्मविश्वास, निर्णय लेने और स्वतंत्र पहल पर काम करें।",
+    2: "धैर्य, भावनात्मक संतुलन और सहयोग विकसित करें।",
+    3: "रचनात्मकता, सीखने और विचार व्यक्त करने का अभ्यास करें।",
+    4: "अनुशासन, योजना और नियमित दिनचर्या अपनाएँ।",
+    5: "संचार, संतुलन और परिस्थितियों के अनुसार ढलने का अभ्यास करें।",
+    6: "परिवार, जिम्मेदारी और संबंधों में सामंजस्य बनाएँ।",
+    7: "आत्मचिंतन, अध्ययन और अनुभव से सीखने पर ध्यान दें।",
+    8: "धैर्य, वित्तीय अनुशासन और दीर्घकालीन योजना विकसित करें।",
+    9: "साहस, करुणा और सामाजिक योगदान को बढ़ावा दें।"
+}
+
+
+def generate_missing_number_report(day, month, year):
+    result = get_missing_numbers(day, month, year)
+
+    report = []
+
+    for number in result["missing_numbers"]:
+        report.append({
+            "number": number,
+            "planet": get_number_planet(number),
+            "characteristics": get_number_characteristics(number),
+            "guidance": MISSING_NUMBER_GUIDANCE[number]
+        })
+
+    return {
+        "present": result["present_numbers"],
+        "missing": result["missing_numbers"],
+        "repeated": result["repeated_numbers"],
+        "guidance": report
+    }
+
+
+def generate_number_details(number):
+    number = reduce_to_single_digit(number)
+
+    return {
+        "number": number,
+        "planet": get_number_planet(number),
+        "characteristics": get_number_characteristics(number),
+        "lucky_details": get_lucky_details(number)
     }
 
 
