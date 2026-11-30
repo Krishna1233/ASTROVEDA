@@ -304,7 +304,7 @@ complete_result = get_complete_lo_shu_analysis(
 
 analysis = complete_result["analysis"]
 advanced = complete_result["advanced"]
-        st.success("Lo Shu Analysis तैयार है!")
+st.success("Lo Shu Analysis तैयार है!")
 
         # GET ANALYSIS DATA
         analysis = result.get("analysis", {})
