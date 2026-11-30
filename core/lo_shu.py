@@ -1,11 +1,20 @@
-
 from collections import Counter
 from datetime import date, datetime
 
 
-# ==========================================
-# ASTROVEDA - LO SHU GRID NUMEROLOGY ENGINE
-# ==========================================
+
+
+# ============================================================
+# ASTROVEDA - LO SHU GRID ANALYSIS ENGINE
+# File: core/lo_shu.py
+# ============================================================
+
+from datetime import date
+
+
+# ------------------------------------------------------------
+# 1. LO SHU GRID
+# ------------------------------------------------------------
 
 LO_SHU_LAYOUT = [
     [4, 9, 2],
@@ -14,171 +23,153 @@ LO_SHU_LAYOUT = [
 ]
 
 
-NUMBER_QUALITIES = {
-    1: {
-        "name": "आत्मविश्वास और नेतृत्व",
-        "planet": "सूर्य",
-        "strength": "स्वतंत्र सोच, नेतृत्व क्षमता, आत्मविश्वास और निर्णय लेने की योग्यता।",
-        "challenge": "कभी-कभी अहंकार, अधीरता या अपनी बात पर अड़े रहने की प्रवृत्ति।",
-        "remedy": "सूर्य को प्रातः जल अर्पित करें, पिता एवं वरिष्ठों का सम्मान करें और नियमित अनुशासन बनाए रखें।"
-    },
-    2: {
-        "name": "भावनात्मक संतुलन और सहयोग",
-        "planet": "चंद्रमा",
-        "strength": "संवेदनशीलता, कल्पनाशक्ति, सहयोग, समझदारी और संबंधों को निभाने की क्षमता।",
-        "challenge": "भावुकता, निर्णय में असमंजस और दूसरों की बातों से जल्दी प्रभावित होना।",
-        "remedy": "माता का सम्मान करें, ध्यान का अभ्यास करें और अपने विचारों को स्पष्ट रूप से व्यक्त करने का प्रयास करें।"
-    },
-    3: {
-        "name": "ज्ञान और अभिव्यक्ति",
-        "planet": "बृहस्पति",
-        "strength": "ज्ञान, रचनात्मकता, संवाद कौशल, शिक्षा और मार्गदर्शन की क्षमता।",
-        "challenge": "कभी-कभी अधिक अपेक्षाएँ, अधूरे कार्य या विचारों को व्यवहार में लाने में देरी।",
-        "remedy": "गुरुजनों का सम्मान करें, अध्ययन जारी रखें और गुरुवार को जरूरतमंद विद्यार्थियों की सहायता करें।"
-    },
-    4: {
-        "name": "व्यवस्था और व्यावहारिकता",
-        "planet": "राहु",
-        "strength": "योजना बनाना, मेहनत, संगठन क्षमता, व्यावहारिक सोच और नए तरीके अपनाना।",
-        "challenge": "अचानक बदलाव, कठोरता या योजनाओं में अनियमितता की स्थिति।",
-        "remedy": "कार्य में नियमितता रखें, जरूरतमंदों की सहायता करें और महत्वपूर्ण निर्णय धैर्यपूर्वक लें।"
-    },
-    5: {
-        "name": "बुद्धि और संतुलन",
-        "planet": "बुध",
-        "strength": "तर्कशक्ति, संवाद, अनुकूलन क्षमता, व्यापारिक समझ और संतुलन।",
-        "challenge": "अस्थिरता, जल्दबाजी या एक साथ कई कार्य शुरू करने की प्रवृत्ति।",
-        "remedy": "बुधवार को हरी मूंग का दान करें, वाणी में मधुरता रखें और कार्यों को क्रमबद्ध करें।"
-    },
-    6: {
-        "name": "प्रेम और जिम्मेदारी",
-        "planet": "शुक्र",
-        "strength": "सौंदर्यबोध, प्रेम, पारिवारिक जिम्मेदारी, सामंजस्य और रचनात्मकता।",
-        "challenge": "दूसरों के लिए अत्यधिक त्याग, भावनात्मक अपेक्षाएँ या आरामप्रियता।",
-        "remedy": "परिवार के साथ संतुलन बनाए रखें, शुक्रवार को जरूरतमंदों की सहायता करें और कला-सौंदर्य से जुड़ी सकारात्मक गतिविधियाँ अपनाएँ।"
-    },
-    7: {
-        "name": "अंतर्ज्ञान और आत्मचिंतन",
-        "planet": "केतु",
-        "strength": "गहन विचार, विश्लेषण, आध्यात्मिक रुचि, शोध और अंतर्ज्ञान।",
-        "challenge": "अधिक एकांत, संदेह या विचारों में अत्यधिक उलझने की प्रवृत्ति।",
-        "remedy": "ध्यान और योग करें, नियमित आत्मचिंतन करें तथा जरूरतमंदों की निस्वार्थ सेवा करें।"
-    },
-    8: {
-        "name": "अनुशासन और कर्म",
-        "planet": "शनि",
-        "strength": "धैर्य, जिम्मेदारी, प्रबंधन, मेहनत, न्यायप्रियता और दीर्घकालीन योजना।",
-        "challenge": "कार्य में देरी, अत्यधिक जिम्मेदारी या परिणामों को लेकर चिंता।",
-        "remedy": "शनिवार को जरूरतमंदों की सहायता करें, श्रम का सम्मान करें और अपने कार्यों में निरंतरता रखें।"
-    },
-    9: {
-        "name": "साहस और सेवा",
-        "planet": "मंगल",
-        "strength": "साहस, ऊर्जा, नेतृत्व, परोपकार और कठिन परिस्थितियों में आगे बढ़ने की क्षमता।",
-        "challenge": "जल्दबाजी, क्रोध या भावनाओं में तीव्र प्रतिक्रिया।",
-        "remedy": "मंगलवार को हनुमान जी की उपासना करें, क्रोध पर नियंत्रण रखें और सेवा कार्यों में भाग लें।"
-    }
+# ------------------------------------------------------------
+# 2. NUMBER PLANETS
+# ------------------------------------------------------------
+
+NUMBER_PLANETS = {
+    1: "Sun - सूर्य",
+    2: "Moon - चंद्र",
+    3: "Jupiter - बृहस्पति",
+    4: "Rahu - राहु",
+    5: "Mercury - बुध",
+    6: "Venus - शुक्र",
+    7: "Ketu - केतु",
+    8: "Saturn - शनि",
+    9: "Mars - मंगल"
 }
 
 
-PLANE_DETAILS = {
-    "mental": {
-        "name": "मानसिक तल",
+# ------------------------------------------------------------
+# 3. NUMBER CHARACTERISTICS
+# ------------------------------------------------------------
+
+NUMBER_CHARACTERISTICS = {
+    1: "नेतृत्व, आत्मविश्वास और स्वतंत्रता",
+    2: "सहयोग, संवेदनशीलता और भावनात्मक समझ",
+    3: "ज्ञान, रचनात्मकता और अभिव्यक्ति",
+    4: "अनुशासन, व्यवस्था और व्यावहारिक सोच",
+    5: "बुद्धिमत्ता, संवाद और संतुलन",
+    6: "प्रेम, जिम्मेदारी और सामंजस्य",
+    7: "आत्मचिंतन, शोध और आध्यात्मिकता",
+    8: "धैर्य, कर्म और प्रबंधन",
+    9: "साहस, ऊर्जा और मानवता"
+}
+
+
+# ------------------------------------------------------------
+# 4. MISSING NUMBER GUIDANCE
+# ------------------------------------------------------------
+
+MISSING_NUMBER_GUIDANCE = {
+    1: "आत्मविश्वास और निर्णय लेने की क्षमता विकसित करें।",
+    2: "धैर्य, सहयोग और भावनात्मक संतुलन पर ध्यान दें।",
+    3: "रचनात्मकता और विचार व्यक्त करने का अभ्यास करें।",
+    4: "नियमित दिनचर्या और अनुशासन अपनाएँ।",
+    5: "संचार और परिस्थितियों के अनुसार ढलने की क्षमता बढ़ाएँ।",
+    6: "परिवार और जिम्मेदारियों में संतुलन बनाएँ।",
+    7: "अध्ययन, आत्मचिंतन और अनुभव से सीखें।",
+    8: "वित्तीय अनुशासन और दीर्घकालीन योजना बनाएँ।",
+    9: "साहस, करुणा और सामाजिक योगदान को बढ़ावा दें।"
+}
+
+
+# ------------------------------------------------------------
+# 5. SIX PLANES
+# ------------------------------------------------------------
+
+SIX_PLANES = {
+    "Mental Plane": {
         "numbers": [4, 9, 2],
-        "description": "यह तल विचारशक्ति, योजना, विश्लेषण और मानसिक दृष्टिकोण से जुड़ा माना जाता है।"
+        "name": "मानसिक स्तर",
+        "description": "सोच, विश्लेषण, योजना और मानसिक दृष्टिकोण।"
     },
-    "emotional": {
-        "name": "भावनात्मक तल",
+    "Emotional Plane": {
         "numbers": [3, 5, 7],
-        "description": "यह तल भावनाओं, रचनात्मकता, अभिव्यक्ति और आंतरिक अनुभवों से संबंधित माना जाता है।"
+        "name": "भावनात्मक स्तर",
+        "description": "भावनाएँ, संवेदनशीलता और आंतरिक अभिव्यक्ति।"
     },
-    "practical": {
-        "name": "व्यावहारिक तल",
+    "Practical Plane": {
         "numbers": [8, 1, 6],
-        "description": "यह तल कर्म, अनुशासन, व्यवहारिक निर्णय और जीवन में कार्यान्वयन से जुड़ा माना जाता है।"
+        "name": "व्यावहारिक स्तर",
+        "description": "कार्यशैली, अनुशासन और वास्तविक जीवन में क्रियान्वयन।"
     },
-    "action": {
-        "name": "क्रियात्मक तल",
+    "Thought Plane": {
         "numbers": [4, 3, 8],
-        "description": "यह तल कार्य करने की क्षमता, व्यवस्था और प्रयासों को व्यवहार में लाने का संकेत माना जाता है।"
+        "name": "विचार स्तर",
+        "description": "विचारों को समझने और व्यवस्थित करने की प्रवृत्ति।"
     },
-    "willpower": {
-        "name": "इच्छाशक्ति तल",
+    "Will Plane": {
         "numbers": [9, 5, 1],
-        "description": "यह तल संकल्प, आत्मबल, इच्छाशक्ति और लक्ष्य के प्रति प्रतिबद्धता से जुड़ा माना जाता है।"
+        "name": "इच्छाशक्ति स्तर",
+        "description": "संकल्प, आत्मबल और लक्ष्य के प्रति प्रतिबद्धता।"
     },
-    "intellectual": {
-        "name": "बौद्धिक तल",
+    "Action Plane": {
         "numbers": [2, 7, 6],
-        "description": "यह तल समझ, संवेदनशीलता, अंतर्ज्ञान और विचारों की गहराई से संबंधित माना जाता है।"
+        "name": "क्रियात्मक स्तर",
+        "description": "व्यवहार, कार्य और विचारों को लागू करने की क्षमता।"
     }
 }
 
 
-def _parse_birth_date(day, month=None, year=None):
-    """Accept date object, datetime object, or day/month/year."""
+# ------------------------------------------------------------
+# 6. DATE DIGITS
+# ------------------------------------------------------------
 
-    if isinstance(day, datetime):
-        return day.date()
-
-    if isinstance(day, date):
-        return day
-
-    if month is None and year is None and isinstance(day, str):
-        for fmt in ("%d-%m-%Y", "%d/%m/%Y", "%Y-%m-%d"):
-            try:
-                return datetime.strptime(day.strip(), fmt).date()
-            except ValueError:
-                pass
-
-    if month is None or year is None:
-        raise ValueError("जन्मतिथि दिन, महीना और वर्ष के रूप में दें।")
-
-    return date(int(year), int(month), int(day))
-
-
-def get_birth_digits(day, month=None, year=None):
-    """Get all non-zero digits from date of birth."""
-
-    dob = _parse_birth_date(day, month, year)
-    digits = [int(x) for x in dob.strftime("%d%m%Y") if x != "0"]
-    return digits
-
-
-def get_number_counts(day, month=None, year=None):
-    """Count appearances of numbers 1 to 9."""
-
-    digits = get_birth_digits(day, month, year)
-    counts = Counter(digits)
-
-    return {
-        number: counts.get(number, 0)
-        for number in range(1, 10)
-    }
-
-
-def get_missing_numbers(day, month=None, year=None):
-    counts = get_number_counts(day, month, year)
+def get_date_digits(day, month, year):
+    birth_date = date(int(year), int(month), int(day))
     return [
-        number for number, count in counts.items()
-        if count == 0
+        int(digit)
+        for digit in birth_date.strftime("%d%m%Y")
+        if digit != "0"
     ]
 
 
-def get_repeated_numbers(day, month=None, year=None):
-    counts = get_number_counts(day, month, year)
+# ------------------------------------------------------------
+# 7. NUMBER COUNTS
+# ------------------------------------------------------------
 
-    return {
+def get_number_counts(day, month, year):
+    digits = get_date_digits(day, month, year)
+
+    counts = {
+        number: digits.count(number)
+        for number in range(1, 10)
+    }
+
+    present = {
+        number: count
+        for number, count in counts.items()
+        if count > 0
+    }
+
+    missing = [
+        number
+        for number, count in counts.items()
+        if count == 0
+    ]
+
+    repeated = {
         number: count
         for number, count in counts.items()
         if count > 1
     }
 
+    return {
+        "counts": counts,
+        "present_numbers": present,
+        "missing_numbers": missing,
+        "repeated_numbers": repeated
+    }
 
-def get_lo_shu_grid(day, month=None, year=None):
-    """Create the traditional 3x3 Lo Shu grid."""
 
-    counts = get_number_counts(day, month, year)
+# ------------------------------------------------------------
+# 8. GRID DISPLAY
+# ------------------------------------------------------------
+
+def generate_grid_display(day, month, year):
+    result = get_number_counts(day, month, year)
+    counts = result["counts"]
 
     grid = []
 
@@ -186,18 +177,13 @@ def get_lo_shu_grid(day, month=None, year=None):
         grid_row = []
 
         for number in row:
-            count = counts[number]
-
-            if count == 0:
-                cell = str(number)
-            else:
-                cell = " ".join([str(number)] * count)
-
             grid_row.append({
                 "number": number,
-                "count": count,
-                "value": cell,
-                "present": count > 0
+                "count": counts[number],
+                "present": counts[number] > 0,
+                "missing": counts[number] == 0,
+                "repeated": counts[number] > 1,
+                "planet": NUMBER_PLANETS[number]
             })
 
         grid.append(grid_row)
@@ -205,79 +191,256 @@ def get_lo_shu_grid(day, month=None, year=None):
     return grid
 
 
-def get_grid_display(day, month=None, year=None):
-    grid = get_lo_shu_grid(day, month, year)
+# ------------------------------------------------------------
+# 9. SIX PLANES ANALYSIS
+# ------------------------------------------------------------
 
-    return [
-        [
-            cell["value"]
-            for cell in row
+def analyze_six_planes(counts):
+    result = {}
+
+    for key, plane in SIX_PLANES.items():
+        numbers = plane["numbers"]
+
+        total = sum(counts[number] for number in numbers)
+        present = [
+            number for number in numbers
+            if counts[number] > 0
         ]
-        for row in grid
-    ]
+        missing = [
+            number for number in numbers
+            if counts[number] == 0
+        ]
+
+        result[key] = {
+            "name": plane["name"],
+            "numbers": numbers,
+            "total_count": total,
+            "present_numbers": present,
+            "missing_numbers": missing,
+            "description": plane["description"]
+        }
+
+    return result
 
 
-def get_missing_number_remedies(number):
-    number = int(number)
+# ------------------------------------------------------------
+# 10. NUMBER DETAILS
+# ------------------------------------------------------------
 
-    if number not in NUMBER_QUALITIES:
-        raise ValueError("संख्या 1 से 9 के बीच होनी चाहिए।")
-
-    profile = NUMBER_QUALITIES[number]
-
+def get_number_details(number):
     return {
         "number": number,
-        "quality": profile["name"],
-        "planet": profile["planet"],
-        "challenge": profile["challenge"],
-        "remedy": profile["remedy"],
-        "guidance": (
-            f"अंक {number} से संबंधित गुणों को जीवन में "
-            "सकारात्मक अभ्यास, धैर्य और निरंतर प्रयास से विकसित करें।"
-        )
+        "planet": NUMBER_PLANETS[number],
+        "characteristics": NUMBER_CHARACTERISTICS[number],
+        "guidance": MISSING_NUMBER_GUIDANCE[number]
     }
 
 
-def get_all_missing_remedies(day, month=None, year=None):
-    missing = get_missing_numbers(day, month, year)
+# ------------------------------------------------------------
+# 11. MISSING NUMBER REPORT
+# ------------------------------------------------------------
 
-    return [
-        get_missing_number_remedies(number)
-        for number in missing
-    ]
+def generate_missing_number_report(missing_numbers):
+    report = []
+
+    for number in missing_numbers:
+        report.append(get_number_details(number))
+
+    return report
 
 
-def get_repeated_number_insights(day, month=None, year=None):
-    repeated = get_repeated_numbers(day, month, year)
+# ------------------------------------------------------------
+# 12. COMPLETE GRID ANALYSIS
+# ------------------------------------------------------------
 
-    insights = []
+def analyze_lo_shu_grid(day, month, year):
+    result = get_number_counts(day, month, year)
+    counts = result["counts"]
 
-    for number, count in repeated.items():
-        profile = NUMBER_QUALITIES[number]
+    return {
+        "grid": LO_SHU_LAYOUT,
+        "grid_display": generate_grid_display(
+            day, month, year
+        ),
+        "counts": counts,
+        "present_numbers": result["present_numbers"],
+        "missing_numbers": result["missing_numbers"],
+        "repeated_numbers": result["repeated_numbers"],
+        "number_details": {
+            number: get_number_details(number)
+            for number in range(1, 10)
+        },
+        "missing_number_report": generate_missing_number_report(
+            result["missing_numbers"]
+        ),
+        "six_planes": analyze_six_planes(counts)
+    }
 
-        insights.append({
+
+# ------------------------------------------------------------
+# 13. LO SHU SUMMARY
+# ------------------------------------------------------------
+
+def get_lo_shu_summary(day, month, year):
+    result = analyze_lo_shu_grid(day, month, year)
+
+    return {
+        "present_count": len(result["present_numbers"]),
+        "missing_count": len(result["missing_numbers"]),
+        "repeated_count": len(result["repeated_numbers"]),
+        "present_numbers": result["present_numbers"],
+        "missing_numbers": result["missing_numbers"],
+        "repeated_numbers": result["repeated_numbers"]
+    }
+
+
+# ------------------------------------------------------------
+# 14. COMPLETE LO SHU REPORT
+# ------------------------------------------------------------
+
+def generate_lo_shu_report(day, month, year, name=None):
+    result = analyze_lo_shu_grid(day, month, year)
+
+    report = []
+
+    report.append("ASTROVEDA - LO SHU GRID REPORT")
+    report.append("=" * 40)
+
+    if name:
+        report.append(f"Name: {name}")
+
+    report.append(
+        f"Birth Date: {int(day):02d}-{int(month):02d}-{int(year)}"
+    )
+
+    report.append("\nPRESENT NUMBERS")
+
+    for number, count in result["present_numbers"].items():
+        report.append(
+            f"{number} - {NUMBER_PLANETS[number]} "
+            f"| Count: {count}"
+        )
+
+    report.append("\nMISSING NUMBERS")
+
+    for number in result["missing_numbers"]:
+        report.append(
+            f"{number} - {NUMBER_PLANETS[number]} "
+            f"| {MISSING_NUMBER_GUIDANCE[number]}"
+        )
+
+    report.append("\nREPEATED NUMBERS")
+
+    if result["repeated_numbers"]:
+        for number, count in result["repeated_numbers"].items():
+            report.append(f"{number} appears {count} times")
+    else:
+        report.append("No repeated numbers")
+
+    report.append("\nSIX PLANES ANALYSIS")
+
+    for plane in result["six_planes"].values():
+        report.append(
+            f"\n{plane['name']}: {plane['description']}"
+        )
+        report.append(
+            f"Present: {plane['present_numbers']}"
+        )
+        report.append(
+            f"Missing: {plane['missing_numbers']}"
+        )
+
+    report.append("\nNote: Numerology is a traditional belief system.")
+
+    return "\n".join(report)
+
+
+# ------------------------------------------------------------
+# 15. QUICK SUMMARY
+# ------------------------------------------------------------
+
+def get_lo_shu_quick_summary(day, month, year):
+    result = analyze_lo_shu_grid(day, month, year)
+
+    return (
+        f"Present Numbers: {list(result['present_numbers'].keys())}\n"
+        f"Missing Numbers: {result['missing_numbers']}\n"
+        f"Repeated Numbers: {result['repeated_numbers']}"
+    )
+ ============================================================
+# 16. REPEATED NUMBER ANALYSIS
+# ============================================================
+
+REPEATED_NUMBER_GUIDANCE = {
+    1: "आत्मविश्वास और नेतृत्व की प्रवृत्ति पर ध्यान दें। अहंकार से बचें।",
+    2: "संवेदनशीलता और सहयोग की प्रवृत्ति को संतुलित रखें।",
+    3: "रचनात्मकता और अभिव्यक्ति को सकारात्मक दिशा दें।",
+    4: "व्यवस्था और अनुशासन के साथ लचीलापन भी रखें।",
+    5: "विचारों और संवाद में संतुलन बनाए रखें।",
+    6: "परिवार और जिम्मेदारियों के बीच संतुलन रखें।",
+    7: "आत्मचिंतन के साथ व्यावहारिक जीवन से जुड़े रहें।",
+    8: "महत्वाकांक्षा के साथ धैर्य और जिम्मेदारी बनाए रखें।",
+    9: "ऊर्जा और साहस को रचनात्मक कार्यों में लगाएँ।"
+}
+
+
+def analyze_repeated_numbers(repeated_numbers):
+    result = []
+
+    for number, count in repeated_numbers.items():
+        result.append({
             "number": number,
             "count": count,
-            "quality": profile["name"],
-            "strength": profile["strength"],
-            "balance": profile["challenge"],
-            "guidance": (
-                f"अंक {number} की ऊर्जा का संतुलित उपयोग "
-                "करना और व्यवहार में संयम बनाए रखना लाभकारी माना जाता है।"
-            )
+            "planet": NUMBER_PLANETS[number],
+            "characteristics": NUMBER_CHARACTERISTICS[number],
+            "interpretation": REPEATED_NUMBER_GUIDANCE[number]
         })
 
-    return insights
+    return result
 
 
-def get_plane_analysis(day, month=None, year=None):
-    counts = get_number_counts(day, month, year)
+# ============================================================
+# 17. PLANE STRENGTH ANALYSIS
+# ============================================================
 
-    results = {}
+def analyze_plane_strength(six_planes):
+    result = {}
 
-    for key, plane in PLANE_DETAILS.items():
-        numbers = plane["numbers"]
+    for key, plane in six_planes.items():
+        total = plane["total_count"]
 
+        if total == 0:
+            strength = "No digits present"
+        elif total == 1:
+            strength = "Limited representation"
+        elif total <= 3:
+            strength = "Moderate representation"
+        else:
+            strength = "High representation"
+
+        result[key] = {
+            "name": plane["name"],
+            "count": total,
+            "strength": strength,
+            "description": plane["description"]
+        }
+
+    return result
+
+
+# ============================================================
+# 18. DIAGONAL ANALYSIS
+# ============================================================
+
+def analyze_diagonals(counts):
+    diagonals = {
+        "1-5-9": [1, 5, 9],
+        "3-5-7": [3, 5, 7]
+    }
+
+    result = {}
+
+    for name, numbers in diagonals.items():
         present = [
             number for number in numbers
             if counts[number] > 0
@@ -288,221 +451,55 @@ def get_plane_analysis(day, month=None, year=None):
             if counts[number] == 0
         ]
 
-        complete = len(missing) == 0
-
-        if complete:
-            status = "पूर्ण"
-            interpretation = (
-                "इस तल के तीनों अंक जन्मतिथि में उपस्थित हैं। "
-                "परंपरागत Lo Shu व्याख्या में इसे संबंधित गुणों के "
-                "समन्वय का संकेत माना जाता है।"
-            )
-        elif len(present) == 0:
-            status = "तीनों अंक अनुपस्थित"
-            interpretation = (
-                "इस तल से जुड़े गुणों को सचेत अभ्यास और "
-                "नियमितता के माध्यम से विकसित करने पर ध्यान दें।"
-            )
-        else:
-            status = "आंशिक"
-            interpretation = (
-                "इस तल के कुछ अंक उपस्थित हैं। मौजूद गुणों को "
-                "सुदृढ़ करते हुए अनुपस्थित अंकों से जुड़े पहलुओं "
-                "पर भी ध्यान देना उपयोगी माना जाता है।"
-            )
-
-        results[key] = {
-            "name": plane["name"],
+        result[name] = {
             "numbers": numbers,
             "present": present,
             "missing": missing,
-            "complete": complete,
-            "status": status,
-            "description": plane["description"],
-            "interpretation": interpretation
+            "count": sum(counts[number] for number in numbers)
         }
 
-    return results
+    return result
 
 
-def analyze_lo_shu_grid(day, month=None, year=None):
-    dob = _parse_birth_date(day, month, year)
+# ============================================================
+# 19. GRID BALANCE
+# ============================================================
 
-    counts = get_number_counts(dob)
-    missing = get_missing_numbers(dob)
-    repeated = get_repeated_numbers(dob)
+def analyze_grid_balance(counts):
+    total = sum(counts.values())
+    present = sum(1 for count in counts.values() if count > 0)
+    missing = 9 - present
 
     return {
-        "birth_date": dob.strftime("%d-%m-%Y"),
-        "grid": get_lo_shu_grid(dob),
-        "grid_display": get_grid_display(dob),
-        "number_counts": counts,
-        "missing_numbers": missing,
-        "repeated_numbers": repeated,
-        "planes": get_plane_analysis(dob),
-        "missing_remedies": get_all_missing_remedies(dob),
-        "repeated_insights": get_repeated_number_insights(dob)
+        "total_digits": total,
+        "present_digit_types": present,
+        "missing_digit_types": missing,
+        "repeated_digit_types": sum(
+            1 for count in counts.values() if count > 1
+        ),
+        "grid_coverage": round((present / 9) * 100, 2)
     }
 
 
-def generate_lo_shu_report(day, month=None, year=None, name=None):
-    """Generate a detailed Hindi client-facing Lo Shu report."""
+# ============================================================
+# 20. COMPLETE ADVANCED LO SHU ANALYSIS
+# ============================================================
 
+def generate_advanced_lo_shu_analysis(day, month, year):
     analysis = analyze_lo_shu_grid(day, month, year)
 
-    lines = []
-
-    lines.append("LO SHU GRID NUMEROLOGY ANALYSIS")
-    lines.append("=" * 45)
-
-    if name:
-        lines.append(f"नाम: {name}")
-
-    lines.append(
-        f"जन्मतिथि: {analysis['birth_date']}"
-    )
-
-    lines.append("")
-    lines.append("1. LO SHU GRID")
-    lines.append("-" * 35)
-
-    for row in analysis["grid_display"]:
-        lines.append(" | ".join(row))
-
-    lines.append("")
-    lines.append("2. उपस्थित अंकों का प्रभाव")
-    lines.append("-" * 35)
-
-    for number, count in analysis["number_counts"].items():
-        if count > 0:
-            profile = NUMBER_QUALITIES[number]
-
-            lines.append(
-                f"अंक {number} ({profile['name']}) "
-                f"- {count} बार उपस्थित"
-            )
-            lines.append(
-                f"गुण: {profile['strength']}"
-            )
-
-            if count > 1:
-                lines.append(
-                    f"विशेष संकेत: यह अंक {count} बार उपस्थित है। "
-                    f"इससे जुड़े गुण अधिक प्रमुख माने जाते हैं। "
-                    f"संतुलन: {profile['challenge']}"
-                )
-
-    lines.append("")
-    lines.append("3. अनुपस्थित अंक एवं उपाय")
-    lines.append("-" * 35)
-
-    if analysis["missing_numbers"]:
-        for item in analysis["missing_remedies"]:
-            lines.append(
-                f"अंक {item['number']} - {item['quality']}"
-            )
-            lines.append(
-                f"ग्रह संबंध: {item['planet']}"
-            )
-            lines.append(
-                f"ध्यान देने योग्य पक्ष: {item['challenge']}"
-            )
-            lines.append(
-                f"उपाय: {item['remedy']}"
-            )
-            lines.append(
-                f"मार्गदर्शन: {item['guidance']}"
-            )
-            lines.append("")
-    else:
-        lines.append(
-            "जन्मतिथि के सभी नौ अंक Lo Shu Grid में उपस्थित हैं। "
-            "इन गुणों का संतुलित उपयोग बनाए रखना महत्वपूर्ण माना जाता है।"
-        )
-
-    lines.append("")
-    lines.append("4. दोहराए गए अंकों का विश्लेषण")
-    lines.append("-" * 35)
-
-    if analysis["repeated_insights"]:
-        for item in analysis["repeated_insights"]:
-            lines.append(
-                f"अंक {item['number']} - {item['quality']} "
-                f"({item['count']} बार)"
-            )
-            lines.append(
-                f"प्रमुख गुण: {item['strength']}"
-            )
-            lines.append(
-                f"संतुलन का पक्ष: {item['balance']}"
-            )
-            lines.append(
-                f"मार्गदर्शन: {item['guidance']}"
-            )
-            lines.append("")
-    else:
-        lines.append(
-            "जन्मतिथि में कोई अंक एक से अधिक बार उपस्थित नहीं है।"
-        )
-
-    lines.append("")
-    lines.append("5. Lo Shu Planes Analysis")
-    lines.append("-" * 35)
-
-    for plane in analysis["planes"].values():
-        lines.append(
-            f"{plane['name']} - {plane['status']}"
-        )
-        lines.append(plane["description"])
-        lines.append(plane["interpretation"])
-        lines.append(
-            f"उपस्थित अंक: {plane['present']}"
-        )
-        lines.append(
-            f"अनुपस्थित अंक: {plane['missing']}"
-        )
-        lines.append("")
-
-    lines.append("")
-    lines.append("6. समग्र मार्गदर्शन")
-    lines.append("-" * 35)
-    lines.append(
-        "Lo Shu Grid व्यक्ति के स्वभाव, गुणों और जीवन में "
-        "संतुलन के विभिन्न पहलुओं को पारंपरिक अंक ज्योतिष "
-        "के दृष्टिकोण से समझने का एक माध्यम है।"
-    )
-    lines.append(
-        "जन्मतिथि में उपस्थित अंकों के सकारात्मक गुणों को "
-        "विकसित करें और अनुपस्थित अंकों से जुड़े गुणों पर "
-        "नियमित अभ्यास के माध्यम से कार्य करें।"
-    )
-
-    return "\n".join(lines)
-
-
-def get_lo_shu_summary(day, month=None, year=None):
-    analysis = analyze_lo_shu_grid(day, month, year)
+    counts = analysis["counts"]
 
     return {
-        "birth_date": analysis["birth_date"],
-        "missing_numbers": analysis["missing_numbers"],
-        "repeated_numbers": analysis["repeated_numbers"],
-        "present_numbers": [
-            number
-            for number, count in analysis["number_counts"].items()
-            if count > 0
-        ],
-        "complete_planes": [
-            plane["name"]
-            for plane in analysis["planes"].values()
-            if plane["complete"]
-        ]
+        **analysis,
+        "repeated_analysis": analyze_repeated_numbers(
+            analysis["repeated_numbers"]
+        ),
+        "plane_strength": analyze_plane_strength(
+            analysis["six_planes"]
+        ),
+        "diagonal_analysis": analyze_diagonals(counts),
+        "grid_balance": analyze_grid_balance(counts)
     }
 
 
-def validate_birth_date(day, month=None, year=None):
-    try:
-        _parse_birth_date(day, month, year)
-        return True
-    except (ValueError, TypeError, OverflowError):
-        return False
