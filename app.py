@@ -595,6 +595,9 @@ st.divider()
 
 st.markdown("### Begin Your Journey")
 
+st.markdown("""
+<style>
+
 if st.button("✨ Explore ASTROVEDA"):
     st.success("Welcome! Your Astro-Numerology journey begins here.")
 
