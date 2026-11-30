@@ -226,21 +226,21 @@ elif menu == "🔢 Numerology Analysis":
             "विश्लेषण करें"
         )
 
-        if submit:
+    if submit:
 
-        result = get_numerology_analysis(
+       result = get_numerology_analysis(
             int(day),
             int(month),
             int(year)
-        )
+       )
 
-        st.success("विश्लेषण सफलतापूर्वक तैयार हुआ!")
+       st.success("विश्लेषण सफलतापूर्वक तैयार हुआ!")
 
-        st.markdown("✨ASTROVEDA")
-        st.markdown("व्यक्तिगत-विश्लेषण")
+       st.markdown("✨ASTROVEDA")
+       st.markdown("व्यक्तिगत-विश्लेषण")
 
-        if isinstance(result, dict):
-            st.json(result)
+       if isinstance(result, dict):
+           st.json(result)
 
 # LO SHU GRID ANALYSIS
 elif menu == "🔲 Lo Shu Grid":
