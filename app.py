@@ -302,34 +302,51 @@ elif menu == "🔲 Lo Shu Grid":
 
         if isinstance(analysis, dict):
 
+        
             # 1. LO SHU GRID
             st.subheader("🔲 आपका Lo Shu Grid")
 
             grid = analysis.get("grid_display", [])
 
-            if grid:
-                for row in grid:
-                    cols = st.columns(3)
+            st.markdown("""
+            <style>
+            .loshu-grid {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 8px;
+                max-width: 480px;
+                margin: 20px auto;
+            }
 
-                    for i, number in enumerate(row):
-                        with cols[i]:
-                            st.markdown(
-                                f"""
-                                <div style="
-                                    background:linear-gradient(135deg,#14213D,#1B2D4A);
-                                    border:1px solid #D8B56D;
-                                    border-radius:12px;
-                                    padding:22px 5px;
-                                    text-align:center;
-                                    color:#E5C681;
-                                    font-size:25px;
-                                    font-weight:bold;
-                                    margin-bottom:10px;">
-                                    {number}
-                                </div>
-                                """,
-                                unsafe_allow_html=True
-                            )
+            .loshu-cell {
+                aspect-ratio: 1 / 1;
+                background: linear-gradient(135deg, #14213D, #263B5C);
+                border: 2px solid #D8B56D;
+                border-radius: 12px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: #E5C681;
+                font-size: 30px;
+                font-weight: bold;
+            }
+            </style>
+            """, unsafe_allow_html=True)
+
+            if grid:
+                grid_html = '<div class="loshu-grid">'
+
+                for row in grid:
+                    for number in row:
+                        grid_html += (
+                            '<div class="loshu-cell">'
+                            + str(number)
+                            + '</div>'
+                        )
+
+                grid_html += '</div>'
+
+                st.markdown(grid_html, unsafe_allow_html=True)                               
 
             # 2. NUMBER ANALYSIS
             st.subheader("✨ अंक विश्लेषण")
