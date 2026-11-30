@@ -571,6 +571,7 @@ st.write(
     "planetary wisdom and your personal journey."
 )
 
+
 st.markdown("### Explore Our Services")
 
 col1, col2 = st.columns(2)
@@ -597,11 +598,15 @@ st.divider()
 
 st.markdown("### Begin Your Journey")
 
-st.markdown("""
-<style>
+# EXPLORE BUTTON
 
 if st.button("✨ Explore ASTROVEDA"):
     st.success("Welcome! Your Astro-Numerology journey begins here.")
+
+# DESIGN CSS
+
+st.markdown("""
+<style>
 
 h1, h2, h3 {
     color: #D9B76E !important;
@@ -612,20 +617,20 @@ p, label, span {
 }
 
 div.stButton > button {
-    background: linear-gradient(90deg, #B89142, #E5CC85);
-    color: #10182C;
-    border: none;
-    border-radius: 10px;
-    font-weight: bold;
+    background: linear-gradient(90deg, #B89142, #E5CC85) !important;
+    color: #10182C !important;
+    border: none !important;
+    border-radius: 10px !important;
+    font-weight: bold !important;
     width: 100%;
     min-height: 45px;
 }
 
 div.stButton > button:hover {
-    background: #F0D995;
-    color: #10182C;
-    border: none;
+    background: #F0D995 !important;
+    color: #10182C !important;
 }
+
 </style>
 """, unsafe_allow_html=True)
 
@@ -634,3 +639,6 @@ st.divider()
 st.caption(
     "ASTROVEDA | Numerology • Astrology • Personal Insights"
 )
+
+ 
+ 
