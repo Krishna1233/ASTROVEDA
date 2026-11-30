@@ -296,14 +296,50 @@ elif menu == "🔲 Lo Shu Grid":
 
         st.success("Lo Shu Analysis तैयार है!")
 
-        st.subheader("विश्लेषण")
-        st.write(result["analysis"])
+        
+        st.markdown("""
+        <style>
+        .astro-report {
+            background: linear-gradient(135deg, #14213D, #1B2D4A);
+            border: 1px solid #D8B56D;
+            border-radius: 12px;
+            padding: 18px;
+            margin: 12px 0;
+            color: #F5EAD1 !important;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            line-height: 1.8;
+        }
+        .astro-report * {
+            color: #F5EAD1 !important;
+        }
+        .astro-heading {
+            color: #E5C681 !important;
+            font-size: 20px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+        </style>
+        """, unsafe_allow_html=True)
 
-        st.subheader("विस्तृत रिपोर्ट")
-        st.write(result["report"])
+        st.markdown('<div class="astro-heading">विश्लेषण</div>', unsafe_allow_html=True)
+        st.markdown(
+            '<div class="astro-report">' + str(result["analysis"]) + '</div>',
+            unsafe_allow_html=True
+        )
 
-        st.subheader("संक्षिप्त जानकारी")
-        st.write(result["summary"])
+        st.markdown('<div class="astro-heading">विस्तृत रिपोर्ट</div>', unsafe_allow_html=True)
+        st.markdown(
+            '<div class="astro-report">' + str(result["report"]) + '</div>',
+            unsafe_allow_html=True
+        )
+
+        st.markdown('<div class="astro-heading">संक्षिप्त जानकारी</div>', unsafe_allow_html=True)
+        st.markdown(
+            '<div class="astro-report">' + str(result["summary"]) + '</div>',
+            unsafe_allow_html=True
+        )
+ st.write(result["summary"])
 
 # REMEDIES ANALYSIS
 
