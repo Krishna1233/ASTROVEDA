@@ -239,8 +239,10 @@ elif menu == "🔢 Numerology Analysis":
        st.markdown("✨ASTROVEDA")
        st.markdown("व्यक्तिगत-विश्लेषण")
 
-       if isinstance(result, dict):
-           st.json(result)
+               if isinstance(result, dict) and result.get("report"):
+            st.markdown(result["report"])
+        else:
+            st.warning("विश्लेषण रिपोर्ट उपलब्ध नहीं है।")
 
 # LO SHU GRID ANALYSIS
 elif menu == "🔲 Lo Shu Grid":
