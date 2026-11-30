@@ -302,38 +302,8 @@ elif menu == "🔲 Lo Shu Grid":
 
         if isinstance(analysis, dict):
 
-        
+
             # 1. LO SHU GRID
-            st.subheader("🔲 आपका Lo Shu Grid")
-
-            grid = analysis.get("grid_display", [])
-
-            st.markdown("""
-            <style>
-            .loshu-grid {
-                display: grid;
-                grid-template-columns: repeat(3, 1fr);
-                gap: 8px;
-                max-width: 480px;
-                margin: 20px auto;
-            }
-
-            .loshu-cell {
-                aspect-ratio: 1 / 1;
-                background: linear-gradient(135deg, #14213D, #263B5C);
-                border: 2px solid #D8B56D;
-                border-radius: 12px;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                color: #E5C681;
-                font-size: 30px;
-                font-weight: bold;
-            }
-            </style>
-            """, unsafe_allow_html=True)
-
-             
             st.subheader("🔲 आपका Lo Shu Grid")
 
             grid = analysis.get("grid_display", [])
@@ -373,14 +343,14 @@ elif menu == "🔲 Lo Shu Grid":
             }
 
             .loshu-number {
-                color: #E5C681;
-                font-size: 30px;
+                color: #E5C681 !important;
+                font-size: 30px !important;
                 font-weight: bold;
             }
 
             .loshu-planet {
-                color: #F5EAD1;
-                font-size: 11px;
+                color: #F5EAD1 !important;
+                font-size: 11px !important;
                 font-weight: bold;
             }
             </style>
@@ -395,16 +365,24 @@ elif menu == "🔲 Lo Shu Grid":
                         number = int(str(number_text)[0])
                         planet = planet_names[number]
 
-                        grid_html += f"""
-                        <div class="loshu-cell">
-                            <div class="loshu-number">{number_text}</div>
-                            <div class="loshu-planet">{planet}</div>
-                        </div>
-                        """
+                        grid_html += (
+                            '<div class="loshu-cell">'
+                            '<div class="loshu-number">'
+                            + str(number_text)
+                            + '</div>'
+                            '<div class="loshu-planet">'
+                            + planet
+                            + '</div>'
+                            '</div>'
+                        )
 
                 grid_html += '</div>'
 
                 st.markdown(grid_html, unsafe_allow_html=True)
+       
+             
+                
+                       
                                
 
             # 2. NUMBER ANALYSIS
