@@ -11,7 +11,7 @@ from core.analysis import (
     get_advanced_lo_shu_analysis,
     get_missing_number_guidance              
     generate_complete_client
-_analysis
+         _analysis
 )
 
 st.set_page_config(
