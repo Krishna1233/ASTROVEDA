@@ -10,8 +10,7 @@ from core.analysis import (
     get_complete_lo_shu_analysis,
     get_advanced_lo_shu_analysis,
     get_missing_number_guidance              
-    generate_complete_client
-         _analysis
+    generate_complete_client_analysis
 )
 
 st.set_page_config(
