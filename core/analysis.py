@@ -14,7 +14,10 @@ from core.numerology import (
 from core.lo_shu import (
     analyze_lo_shu_grid,
     generate_lo_shu_report,
-    get_lo_shu_summary
+    get_lo_shu_summary,
+    generate_advanced_lo_shu
+_analysis,
+    generate_missing_number_report
 )
 
 from core.remedies import (
@@ -1061,7 +1064,50 @@ def generate_number_details(number):
         "lucky_details": get_lucky_details(number)
     }
 
+# ============================================================
+# ASTROVEDA - ADVANCED LO SHU INTEGRATION
+# ============================================================
 
+def get_missing_numbers(day, month, year):
+    analysis = analyze_lo_shu_grid(day, month, year)
+
+    return {
+        "present_numbers": analysis["present_numbers"],
+        "missing_numbers": analysis["missing_numbers"],
+        "repeated_numbers": analysis["repeated_numbers"]
+    }
+
+
+def get_advanced_lo_shu_analysis(day, month, year):
+    return generate_advanced_lo_shu_analysis(
+        day, month, year
+    )
+
+
+def get_missing_number_guidance(day, month, year):
+    missing = get_missing_numbers(day, month, year)
+
+    return generate_missing_number_report(
+        missing["missing_numbers"]
+    )
+
+
+def get_complete_lo_shu_analysis(day, month, year, name=None):
+    basic = get_lo_shu_analysis(
+        day, month, year, name
+    )
+
+    advanced = get_advanced_lo_shu_analysis(
+        day, month, year
+    )
+
+    return {
+        **basic,
+        "advanced": advanced,
+        "missing_guidance": get_missing_number_guidance(
+            day, month, year
+        )
+    }
 
 # ============================================================
 # END OF ASTROVEDA ADVANCED ANALYSIS ENGINE
