@@ -7,7 +7,11 @@ from core.analysis import (
     get_remedies_analysis,
     get_compatibility_analysis,
     get_name_numerology_analysis,
-    generate_complete_client_analysis
+    get_complete_lo_shu_analysis,
+    get_advanced_lo_shu_analysis,
+    get_missing_number_guidance              
+    generate_complete_client
+_analysis
 )
 
 st.set_page_config(
@@ -295,6 +299,12 @@ elif menu == "🔲 Lo Shu Grid":
             name
         )
 
+complete_result = get_complete_lo_shu_analysis(
+    int(day), int(month), int(year), name
+)
+
+analysis = complete_result["analysis"]
+advanced = complete_result["advanced"]
         st.success("Lo Shu Analysis तैयार है!")
 
         # GET ANALYSIS DATA
