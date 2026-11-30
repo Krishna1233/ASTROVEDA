@@ -339,8 +339,9 @@ elif menu == "🔲 Lo Shu Grid":
             '<div class="astro-report">' + str(result["summary"]) + '</div>',
             unsafe_allow_html=True
         )
- st.write(result["summary"])
-
+        st.write(result["summary"]
+        )
+ 
 # REMEDIES ANALYSIS
 
 elif menu == "💎 Remedies":
