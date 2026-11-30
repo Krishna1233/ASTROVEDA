@@ -910,6 +910,7 @@ def generate_complete_client_analysis(
         "name_numerology": name_analysis
     }
 
+
 def get_lo_shu_analysis(day, month, year, name=None):
 
     analysis = analyze_lo_shu_grid(
@@ -936,6 +937,41 @@ def get_lo_shu_analysis(day, month, year, name=None):
         "report": report,
         "summary": summary
     }
+
+
+def get_missing_numbers(day, month, year):
+
+    date_digits = str(day) + str(month) + str(year)
+
+    present_numbers = [
+        int(digit)
+        for digit in date_digits
+        if digit.isdigit() and digit != "0"
+    ]
+
+    counts = {}
+
+    for number in present_numbers:
+        counts[number] = counts.get(number, 0) + 1
+
+    missing_numbers = [
+        number
+        for number in range(1, 10)
+        if number not in counts
+    ]
+
+    repeated_numbers = {
+        number: count
+        for number, count in counts.items()
+        if count > 1
+    }
+
+    return {
+        "present_numbers": counts,
+        "missing_numbers": missing_numbers,
+        "repeated_numbers": repeated_numbers
+    }
+
 
 
 # ============================================================
